@@ -71,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         I18n.setLang(Config.resolve(choice))
         model.retranslate()
         buildMenu()
-        UpdateEngine.shared.insertMenuItem()
+        UpdateEngine.shared.installAppMenuItem()
     }
 
     @objc func showAbout(_ sender: Any?) { About.show() }

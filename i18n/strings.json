@@ -1208,5 +1208,70 @@
   "Actual Size",
   "Dimensioni reali",
   "Tamaño real"
+ ],
+ "Soutenir le projet": [
+  "Support the project",
+  "Sostieni il progetto",
+  "Apoyar el proyecto"
+ ],
+ "Police Atkinson Hyperlegible Next (licence OFL). Outil facultatif pex de cecell (GPL-3.0), programme séparé.": [
+  "Atkinson Hyperlegible Next font (OFL license). Optional pex tool by cecell (GPL-3.0), a separate program.",
+  "Carattere Atkinson Hyperlegible Next (licenza OFL). Strumento facoltativo pex di cecell (GPL-3.0), programma separato.",
+  "Fuente Atkinson Hyperlegible Next (licencia OFL). Herramienta opcional pex de cecell (GPL-3.0), programa aparte."
+ ],
+ "FormID du plugin renumérotés": [
+  "Plugin's FormIDs renumbered",
+  "FormID del plugin rinumerati",
+  "FormID del plugin renumerados"
+ ],
+ "Plugins dépendants mis à jour": [
+  "Dependent plugins updated",
+  "Plugin dipendenti aggiornati",
+  "Plugins dependientes actualizados"
+ ],
+ "Aucun script ne demandait ces FormID par leur numéro.": [
+  "No script asked for these FormIDs by number.",
+  "Nessuno script chiedeva questi FormID tramite il numero.",
+  "Ningún script pedía estos FormID por su número."
+ ],
+ "Scripts Papyrus corrigés par pex": [
+  "Papyrus scripts fixed by pex",
+  "Script Papyrus corretti da pex",
+  "Scripts Papyrus corregidos por pex"
+ ],
+ "Leur journal est gardé dans l'Historique : l'annulation remet chaque octet.": [
+  "Their journal is kept in History: undoing restores every byte.",
+  "Il loro registro è conservato nella Cronologia: l'annullamento ripristina ogni byte.",
+  "Su registro se guarda en el Historial: deshacer restaura cada byte."
+ ],
+ "Visages et voix renommés": [
+  "Faces and voice files renamed",
+  "Volti e voci rinominati",
+  "Caras y voces renombradas"
+ ],
+ "Marqué ESL": [
+  "Flagged ESL",
+  "Contrassegnato ESL",
+  "Marcado como ESL"
+ ],
+ "Copies d'origine gardées": [
+  "Original copies kept",
+  "Copie originali conservate",
+  "Copias originales guardadas"
+ ],
+ "Une copie .bak est posée à côté de chaque fichier modifié, et l'Historique garde la sienne.": [
+  "A .bak copy sits next to each changed file, and History keeps its own.",
+  "Una copia .bak si trova accanto a ogni file modificato, e la Cronologia conserva la sua.",
+  "Hay una copia .bak junto a cada archivo modificado, y el Historial guarda la suya."
+ ],
+ "L'Historique garde une copie de chaque fichier modifié.": [
+  "History keeps a copy of each changed file.",
+  "La Cronologia conserva una copia di ogni file modificato.",
+  "El Historial guarda una copia de cada archivo modificado."
+ ],
+ "Plage de ses FormID propres : {range}.": [
+  "Range of its own FormIDs: {range}.",
+  "Intervallo dei suoi FormID propri: {range}.",
+  "Rango de sus FormID propios: {range}."
  ]
 }

@@ -2,6 +2,18 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
+## 2.1.2
+
+**English**
+
+- After an operation, the Done view lists each step that was carried out: FormIDs renumbered, dependent plugins, scripts fixed by pex, faces and voice files, ESL flag, check, and where the original copies are.
+- About eSLIFY now has a "Support the project" link, and credits the legible font and the pex tool.
+
+**Français**
+
+- Après une opération, la vue Fait liste chaque étape accomplie : FormID renumérotés, plugins dépendants, scripts corrigés par pex, visages et voix, drapeau ESL, vérification, et l'endroit où sont les copies d'origine.
+- « À propos d'eSLIFY » a maintenant un lien « Soutenir le projet », et cite la police très lisible et l'outil pex.
+
 ## 2.1.1
 
 **English**

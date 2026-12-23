@@ -423,19 +423,19 @@ struct CenterPanel: View {
         }
     }
 
+    /// Après l'opération : ce qui a été fait, étape par étape (mêmes cartes que le plan), puis l'annulation.
     private func doneView(_ row: PluginRow, _ op: EslOperation) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if op.kind == .compact {
-                NoteBlock(kind: .success, title: L("{name} est maintenant un plugin léger (ESL)", ["name": row.id.lastPathComponent]),
-                          text: summary(op) + " " + (model.keepBackup ? L("Copies de sauvegarde (.bak) à côté de chaque fichier.") : ""))
-                StepCard(number: "✓", title: L("Vérification"),
-                         detail: L("Plus aucun ancien FormID dans le plugin, ses dépendants et les scripts. Le plugin relu est un plugin léger."),
-                         style: .ok) { EmptyView() }
-            } else {
-                NoteBlock(kind: .success, title: L("{name} est maintenant un plugin léger (ESL)", ["name": row.id.lastPathComponent]),
-                          text: L("Seul le drapeau ESL de l'en-tête a changé."))
+        VStack(alignment: .leading, spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    NoteBlock(kind: .success, title: L("{name} est maintenant un plugin léger (ESL)", ["name": row.id.lastPathComponent]),
+                              text: op.kind == .compact ? summary(op) : L("Seul le drapeau ESL de l'en-tête a changé."))
+                    if op.kind == .compact { compactSteps(op) } else { flagSteps(op) }
+                }
+                .padding(.bottom, 2)
             }
-            Spacer(minLength: 0)
+            .scrollBounceBehavior(.basedOnSize)
+            Spacer(minLength: 8)
             HStack(spacing: 10) {
                 Text(L("Tout se défait depuis ici ou depuis l'Historique.")).font(.app(size: 13)).foregroundStyle(Socle.C.textMuted)
                 Spacer(minLength: 8)
@@ -444,6 +444,57 @@ struct CenterPanel: View {
             .padding(.top, 10)
             .overlay(alignment: .top) { Rectangle().fill(Socle.C.border).frame(height: 1) }
         }
+    }
+
+    @ViewBuilder private func compactSteps(_ op: EslOperation) -> some View {
+        StepCard(number: "✓", title: L("FormID du plugin renumérotés"),
+                 detail: op.range.map { L("Plage de ses FormID propres : {range}.", ["range": $0]) } ?? "",
+                 style: .ok, lines: op.samples ?? []) { Count(n: op.moved) }
+        if op.dependents == 0 {
+            StepCard(number: "✓", title: L("Plugins qui en dépendent"), detail: L("Aucun plugin du dossier ne le déclare comme maître."),
+                     style: .empty) { Count(n: 0) }
+        } else {
+            StepCard(number: "✓", title: L("Plugins dépendants mis à jour"), detail: (op.dependentNames ?? []).joined(separator: "\n"),
+                     style: .ok) { Count(n: op.dependents) }
+        }
+        if op.scripts == 0 {
+            StepCard(number: "✓", title: L("Scripts Papyrus"), detail: L("Aucun script ne demandait ces FormID par leur numéro."),
+                     style: .empty) { Count(n: 0) }
+        } else {
+            StepCard(number: "✓", title: L("Scripts Papyrus corrigés par pex"),
+                     detail: L("Leur journal est gardé dans l'Historique : l'annulation remet chaque octet."),
+                     style: .ok, lines: op.scriptNames ?? []) { Count(n: op.scripts) }
+        }
+        if op.renames.isEmpty {
+            StepCard(number: "✓", title: L("Visages et voix"), detail: L("Aucun fichier de visage (FaceGen) ni de voix nommé d'après ces FormID."),
+                     style: .empty) { Count(n: 0) }
+        } else {
+            StepCard(number: "✓", title: L("Visages et voix renommés"),
+                     style: .ok, lines: op.renames.prefix(4).map { ($0.from as NSString).lastPathComponent + " → " + ($0.to as NSString).lastPathComponent }) {
+                Count(n: op.renames.count)
+            }
+        }
+        StepCard(number: "✓", title: L("Marqué ESL"), detail: L("Drapeau ESL posé dans l'en-tête du plugin."), style: .ok) { EmptyView() }
+        StepCard(number: "✓", title: L("Vérification"),
+                 detail: L("Plus aucun ancien FormID dans le plugin, ses dépendants et les scripts. Le plugin relu est un plugin léger."),
+                 style: .ok) { EmptyView() }
+        backupNote(op)
+    }
+
+    @ViewBuilder private func flagSteps(_ op: EslOperation) -> some View {
+        StepCard(number: "✓", title: L("Marqué ESL"),
+                 detail: L("Ses FormID tiennent déjà dans la plage des plugins légers : seul le drapeau ESL de l'en-tête change (4 octets)."),
+                 style: .ok) { EmptyView() }
+        backupNote(op)
+    }
+
+    /// Où se trouvent les copies : à côté des fichiers (.bak) et, toujours, dans l'Historique.
+    private func backupNote(_ op: EslOperation) -> some View {
+        StepCard(number: "✓", title: L("Copies d'origine gardées"),
+                 detail: (op.backups ?? model.keepBackup)
+                     ? L("Une copie .bak est posée à côté de chaque fichier modifié, et l'Historique garde la sienne.")
+                     : L("L'Historique garde une copie de chaque fichier modifié."),
+                 style: .ok, lines: op.saved.map { ($0.original as NSString).lastPathComponent }) { Count(n: op.saved.count) }
     }
 
     private var backupToggle: some View {

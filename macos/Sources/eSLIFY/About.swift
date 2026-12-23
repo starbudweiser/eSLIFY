@@ -43,6 +43,21 @@ enum About {
         return field
     }
 
+    // Lien « Soutenir » (règle Socle « Fenêtre À propos ») : facultatif et discret, jamais bloquant ni répété ailleurs que dans cette fenêtre.
+    nonisolated private static let supportURL = URL(string: "https://github.com/sponsors/starbudweiser")!
+    private final class SupportOpener: NSObject { @objc func go() { NSWorkspace.shared.open(About.supportURL) } }
+    private static let supportOpener = SupportOpener()
+
+    private static func supportLink() -> NSButton {
+        let title = NSAttributedString(string: "♥ " + L("Soutenir le projet"), attributes: [
+            .font: NSFont.systemFont(ofSize: 12, weight: .medium), .foregroundColor: NSColor.labelColor,
+            .underlineStyle: NSUnderlineStyle.single.rawValue])
+        let b = NSButton(title: "", target: supportOpener, action: #selector(SupportOpener.go))
+        b.isBordered = false
+        b.attributedTitle = title
+        return b
+    }
+
     private static func makeWindow() -> NSWindow {
         let info = Bundle.main.infoDictionary ?? [:]
         let version = info["CFBundleShortVersionString"] as? String ?? "?"
@@ -62,6 +77,8 @@ enum About {
             label("Starbudweiser & Claude Code (Anthropic)", bold: true),
             label(L("Licence MIT. © 2026 Starbudweiser.")),
             label(L("Fourni en l'état, sans garantie d'aucune sorte."), secondary: true),
+            label(L("Police Atkinson Hyperlegible Next (licence OFL). Outil facultatif pex de cecell (GPL-3.0), programme séparé."), secondary: true),
+            supportLink(),
         ]
         let stack = NSStackView(views: views)
         stack.orientation = .vertical

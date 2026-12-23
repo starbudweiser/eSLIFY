@@ -22,6 +22,16 @@ public struct EslOperation: Codable, Identifiable, Sendable {
     public var saved: [Saved] = []
     public var renames: [AssetRename] = []
     public var journals: [String] = []
+    // Détail montré après coup (vue « Fait ») ; absent des opérations enregistrées avant la 2.1.2
+    /// Plage des FormID propres après compactage (« 0x800 – 0x861 »).
+    public var range: String?
+    /// Premiers FormID déplacés, « ancien → nouveau   EDID (TYPE) ».
+    public var samples: [String]?
+    /// Noms des plugins dépendants mis à jour, des scripts corrigés.
+    public var dependentNames: [String]?
+    public var scriptNames: [String]?
+    /// Copies .bak posées à côté des fichiers.
+    public var backups: Bool?
     public var undone: Date?
 }
 
@@ -112,6 +122,7 @@ func replace(_ target: URL, with data: Data) throws {
 /// Marque des plugins éligibles comme ESL (4 octets chacun), avec copie dans l'historique (et .bak si demandé).
 public func flagPlugins(_ urls: [URL], keepBackup: Bool, history: History) throws -> (op: EslOperation, errors: [String]) {
     var op = try history.begin(.flag, plugins: urls.map(\.lastPathComponent))
+    op.backups = keepBackup
     var errors: [String] = []
     var flagged: [String] = []
     for url in urls {
@@ -147,6 +158,11 @@ public func compactPlugin(_ plan: CompactPlan, scripts: [PexTool.ScriptRef], kee
     var op = try history.begin(.compact, plugins: [plan.url.lastPathComponent])
     op.moved = plan.moved.count
     op.dependents = plan.dependents.count
+    op.dependentNames = plan.dependents.map(\.url.lastPathComponent)
+    op.backups = keepBackup
+    func hx(_ v: UInt32) -> String { "0x" + String(v & 0xFFFFFF, radix: 16, uppercase: true) }
+    if let r = plan.afterRange { op.range = "\(hx(r.0)) – \(hx(r.1))" }
+    op.samples = plan.moved.prefix(3).map { "\(hx($0.old).padding(toLength: 9, withPad: " ", startingAt: 0)) → \(hx($0.new))   \($0.editorID.isEmpty ? "—" : $0.editorID) (\($0.sig))" }
     let data = plan.url.deletingLastPathComponent()
     do {
         // Copies d'abord (historique, et .bak à côté si demandé), puis écritures
@@ -173,6 +189,7 @@ public func compactPlugin(_ plan: CompactPlan, scripts: [PexTool.ScriptRef], kee
             let res = try PexTool.patch(data: data, plugin: plan.url.lastPathComponent, objects: objects, keep: history.folder(op.id))
             op.journals = res.journals.map(\.lastPathComponent)
             op.scripts = Set(res.patched).count
+            op.scriptNames = Set(res.patched.map { ($0 as NSString).lastPathComponent }).sorted()
             try history.write(op)
         }
         progress(.verify, 0.85)

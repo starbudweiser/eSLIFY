@@ -86,13 +86,14 @@ final class EslCoreTests: XCTestCase {
     func testFormIDTooHigh() throws {
         let r = try checkEligibility(write("A.esp", plugin([rec("WEAP", 0x0100_1000)])))
         XCTAssertFalse(r.eligible)
-        XCTAssertEqual(r.reason, "FormID propre trop élevé (001000 > FFF). Compactez les FormID dans xEdit avant de le marquer ESL.")
+        XCTAssertEqual(r.reason, "FormID propre trop élevé (001000 > FFF). eSLIFY peut compacter ses FormID, puis le marquer ESL.")
     }
 
     func testLowFormIDNeeds171() throws {
         var r = try checkEligibility(write("A.esp", plugin([rec("WEAP", 0x0100_0100)], version: 1.70)))
         XCTAssertFalse(r.eligible)
-        XCTAssertTrue(r.reason.contains("avec un en-tête 1.7 :"), r.reason)
+        XCTAssertTrue(r.reason.contains("avec un en-tête 1.7."), r.reason)
+        XCTAssertTrue(r.compactable)
         r = try checkEligibility(write("B.esp", plugin([rec("WEAP", 0x0100_0100)], version: 1.71)))
         XCTAssertTrue(r.eligible)
     }

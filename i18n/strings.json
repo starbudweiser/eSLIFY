@@ -318,5 +318,840 @@
   "Load samples",
   "Carica esempi",
   "Cargar ejemplos"
+ ],
+ "Le fichier {name} existe déjà : renommage impossible.": [
+  "The file {name} already exists: cannot rename.",
+  "Il file {name} esiste già: impossibile rinominare.",
+  "El archivo {name} ya existe: no se puede renombrar."
+ ],
+ "Des visages ou des voix nommés d'après ces FormID sont rangés dans {archive} : eSLIFY ne réécrit pas les archives.": [
+  "Faces or voice files named after these FormIDs are stored in {archive}: eSLIFY does not rewrite archives.",
+  "Volti o voci con il nome di questi FormID sono archiviati in {archive}: eSLIFY non riscrive gli archivi.",
+  "Hay caras o voces con el nombre de estos FormID guardadas en {archive}: eSLIFY no reescribe los archivos comprimidos."
+ ],
+ "sous-enregistrement {sig} tronqué": [
+  "truncated {sig} subrecord",
+  "sottorecord {sig} troncato",
+  "subregistro {sig} truncado"
+ ],
+ "enregistrement compressé tronqué": [
+  "truncated compressed record",
+  "record compresso troncato",
+  "registro comprimido truncado"
+ ],
+ "enregistrement {id} : décompression impossible": [
+  "record {id}: cannot decompress",
+  "record {id}: decompressione impossibile",
+  "registro {id}: no se puede descomprimir"
+ ],
+ "VMAD : type de propriété inconnu ({t})": [
+  "VMAD: unknown property type ({t})",
+  "VMAD: tipo di proprietà sconosciuto ({t})",
+  "VMAD: tipo de propiedad desconocido ({t})"
+ ],
+ "VMAD de quête : {n} octet(s) non lus": [
+  "Quest VMAD: {n} byte(s) left unread",
+  "VMAD di missione: {n} byte non letti",
+  "VMAD de misión: {n} byte(s) sin leer"
+ ],
+ "Trop de maîtres.": [
+  "Too many masters.",
+  "Troppi master.",
+  "Demasiados másteres."
+ ],
+ "Contient des enregistrements {types} propres (géométrie) : eSLIFY ne les renumérote pas sans risque.": [
+  "Contains its own {types} records (geometry): eSLIFY cannot renumber them safely.",
+  "Contiene record {types} propri (geometria): eSLIFY non può rinumerarli senza rischi.",
+  "Contiene registros {types} propios (geometría): eSLIFY no puede renumerarlos sin riesgo."
+ ],
+ "{n} enregistrements propres : un plugin léger en accepte {max} au plus.": [
+  "{n} own records: a light plugin holds {max} at most.",
+  "{n} record propri: un plugin leggero ne accetta al massimo {max}.",
+  "{n} registros propios: un plugin ligero admite {max} como máximo."
+ ],
+ "Rien à compacter.": [
+  "Nothing to compact.",
+  "Niente da compattare.",
+  "Nada que compactar."
+ ],
+ "pex n'est pas installé.": [
+  "pex is not installed.",
+  "pex non è installato.",
+  "pex no está instalado."
+ ],
+ "Un script calcule le FormID pendant le jeu : pex ne peut pas le corriger.": [
+  "A script computes the FormID while the game runs: pex cannot fix it.",
+  "Uno script calcola il FormID durante il gioco: pex non può correggerlo.",
+  "Un script calcula el FormID durante el juego: pex no puede corregirlo."
+ ],
+ "Vérification : {name} n'est pas éligible après compactage.": [
+  "Check: {name} is not eligible after compacting.",
+  "Verifica: {name} non è idoneo dopo la compattazione.",
+  "Comprobación: {name} no es apto tras compactarlo."
+ ],
+ "Vérification : {n} ancien(s) FormID restent dans {name}.": [
+  "Check: {n} old FormID(s) remain in {name}.",
+  "Verifica: in {name} restano {n} vecchi FormID.",
+  "Comprobación: quedan {n} FormID antiguos en {name}."
+ ],
+ "Vérification : {n} appel(s) de script visent encore les anciens FormID.": [
+  "Check: {n} script call(s) still point to the old FormIDs.",
+  "Verifica: {n} chiamate di script puntano ancora ai vecchi FormID.",
+  "Comprobación: {n} llamada(s) de script apuntan aún a los FormID antiguos."
+ ],
+ "Téléchargement impossible : {m}": [
+  "Download failed: {m}",
+  "Download impossibile: {m}",
+  "No se pudo descargar: {m}"
+ ],
+ "L'empreinte du fichier téléchargé ne correspond pas à celle publiée : fichier rejeté.": [
+  "The downloaded file's checksum does not match the published one: file rejected.",
+  "L'impronta del file scaricato non corrisponde a quella pubblicata: file rifiutato.",
+  "La huella del archivo descargado no coincide con la publicada: archivo rechazado."
+ ],
+ "Décompression impossible : {m}": [
+  "Cannot unpack: {m}",
+  "Decompressione impossibile: {m}",
+  "No se puede descomprimir: {m}"
+ ],
+ "exécutable absent du zip": [
+  "executable missing from the zip",
+  "eseguibile assente dallo zip",
+  "falta el ejecutable en el zip"
+ ],
+ "pex ne se lance pas sur ce Mac": [
+  "pex does not start on this Mac",
+  "pex non si avvia su questo Mac",
+  "pex no se inicia en este Mac"
+ ],
+ "pex refs a échoué : {err}": [
+  "pex refs failed: {err}",
+  "pex refs non è riuscito: {err}",
+  "pex refs ha fallado: {err}"
+ ],
+ "pex patch a échoué : {err}": [
+  "pex patch failed: {err}",
+  "pex patch non è riuscito: {err}",
+  "pex patch ha fallado: {err}"
+ ],
+ "pex n'est pas installé : il faut le réinstaller pour remettre les scripts.": [
+  "pex is not installed: reinstall it to restore the scripts.",
+  "pex non è installato: reinstallalo per ripristinare gli script.",
+  "pex no está instalado: reinstálalo para restaurar los scripts."
+ ],
+ "Annulation des scripts impossible : {err}": [
+  "Cannot restore the scripts: {err}",
+  "Impossibile ripristinare gli script: {err}",
+  "No se pueden restaurar los scripts: {err}"
+ ],
+ "FormID propre trop élevé ({max} > {limit}).": [
+  "Own FormID too high ({max} > {limit}).",
+  "FormID proprio troppo alto ({max} > {limit}).",
+  "FormID propio demasiado alto ({max} > {limit})."
+ ],
+ "FormID propre sous 0x800 ({min}) avec un en-tête {version}.": [
+  "Own FormID below 0x800 ({min}) with header {version}.",
+  "FormID proprio sotto 0x800 ({min}) con intestazione {version}.",
+  "FormID propio por debajo de 0x800 ({min}) con cabecera {version}."
+ ],
+ "Compactage impossible : il contient des enregistrements de géométrie (NAVM, LAND).": [
+  "Cannot compact: it contains geometry records (NAVM, LAND).",
+  "Compattazione impossibile: contiene record di geometria (NAVM, LAND).",
+  "No se puede compactar: contiene registros de geometría (NAVM, LAND)."
+ ],
+ "eSLIFY peut compacter ses FormID, puis le marquer ESL.": [
+  "eSLIFY can compact its FormIDs, then flag it ESL.",
+  "eSLIFY può compattarne i FormID e poi contrassegnarlo ESL.",
+  "eSLIFY puede compactar sus FormID y luego marcarlo como ESL."
+ ],
+ "Plugins": [
+  "Plugins",
+  "Plugin",
+  "Plugins"
+ ],
+ "{n} plugin": [
+  "{n} plugin",
+  "{n} plugin",
+  "{n} plugin"
+ ],
+ "{n} plugins": [
+  "{n} plugins",
+  "{n} plugin",
+  "{n} plugins"
+ ],
+ "{n} éligible": [
+  "{n} eligible",
+  "{n} idoneo",
+  "{n} apto"
+ ],
+ "{n} éligibles": [
+  "{n} eligible",
+  "{n} idonei",
+  "{n} aptos"
+ ],
+ "{n} à compacter": [
+  "{n} to compact",
+  "{n} da compattare",
+  "{n} por compactar"
+ ],
+ "{n} impossible": [
+  "{n} impossible",
+  "{n} impossibile",
+  "{n} imposible"
+ ],
+ "{n} impossibles": [
+  "{n} impossible",
+  "{n} impossibili",
+  "{n} imposibles"
+ ],
+ "Passer en ESL ({n})": [
+  "Make ESL ({n})",
+  "Rendi ESL ({n})",
+  "Pasar a ESL ({n})"
+ ],
+ "{n} plugin éligible sera marqué ESL.": [
+  "{n} eligible plugin will be flagged ESL.",
+  "{n} plugin idoneo sarà contrassegnato ESL.",
+  "{n} plugin apto se marcará como ESL."
+ ],
+ "{n} plugins éligibles seront marqués ESL.": [
+  "{n} eligible plugins will be flagged ESL.",
+  "{n} plugin idonei saranno contrassegnati ESL.",
+  "{n} plugins aptos se marcarán como ESL."
+ ],
+ "{n} plugin sera compacté puis marqué ESL, avec ses plugins dépendants et ses scripts.": [
+  "{n} plugin will be compacted then flagged ESL, along with its dependent plugins and its scripts.",
+  "{n} plugin sarà compattato e poi contrassegnato ESL, insieme ai plugin che ne dipendono e ai suoi script.",
+  "{n} plugin se compactará y luego se marcará como ESL, junto con sus plugins dependientes y sus scripts."
+ ],
+ "{n} plugins seront compactés puis marqués ESL, avec leurs plugins dépendants et leurs scripts.": [
+  "{n} plugins will be compacted then flagged ESL, along with their dependent plugins and their scripts.",
+  "{n} plugin saranno compattati e poi contrassegnati ESL, insieme ai plugin che ne dipendono e ai loro script.",
+  "{n} plugins se compactarán y luego se marcarán como ESL, junto con sus plugins dependientes y sus scripts."
+ ],
+ "Une copie .bak de chaque fichier est posée à côté de lui.": [
+  "A .bak copy of each file is placed next to it.",
+  "Una copia .bak di ogni file viene messa accanto a esso.",
+  "Se deja una copia .bak de cada archivo a su lado."
+ ],
+ "Aucune copie .bak ne sera posée à côté des fichiers.": [
+  "No .bak copy will be placed next to the files.",
+  "Nessuna copia .bak sarà messa accanto ai file.",
+  "No se dejará ninguna copia .bak junto a los archivos."
+ ],
+ "Tout se défait depuis l'Historique.": [
+  "Everything can be undone from History.",
+  "Tutto si annulla dalla Cronologia.",
+  "Todo se deshace desde el Historial."
+ ],
+ "Passage en ESL…": [
+  "Making ESL…",
+  "Passaggio a ESL…",
+  "Pasando a ESL…"
+ ],
+ "Marquage de {n} plugin": [
+  "Flagging {n} plugin",
+  "Contrassegno di {n} plugin",
+  "Marcando {n} plugin"
+ ],
+ "Marquage de {n} plugins": [
+  "Flagging {n} plugins",
+  "Contrassegno di {n} plugin",
+  "Marcando {n} plugins"
+ ],
+ "Marquage impossible.": [
+  "Flagging failed.",
+  "Contrassegno impossibile.",
+  "No se pudo marcar."
+ ],
+ "Compactage de {name}…": [
+  "Compacting {name}…",
+  "Compattazione di {name}…",
+  "Compactando {name}…"
+ ],
+ "Lecture du plugin": [
+  "Reading the plugin",
+  "Lettura del plugin",
+  "Leyendo el plugin"
+ ],
+ "Renumérotation des FormID du plugin": [
+  "Renumbering the plugin's FormIDs",
+  "Rinumerazione dei FormID del plugin",
+  "Renumerando los FormID del plugin"
+ ],
+ "Mise à jour des plugins dépendants": [
+  "Updating dependent plugins",
+  "Aggiornamento dei plugin dipendenti",
+  "Actualizando los plugins dependientes"
+ ],
+ "Renommage des visages et des voix": [
+  "Renaming faces and voice files",
+  "Rinomina di volti e voci",
+  "Renombrando caras y voces"
+ ],
+ "pex corrige les scripts Papyrus": [
+  "pex is fixing the Papyrus scripts",
+  "pex corregge gli script Papyrus",
+  "pex corrige los scripts Papyrus"
+ ],
+ "Vérification": [
+  "Check",
+  "Verifica",
+  "Comprobación"
+ ],
+ "Annulation…": [
+  "Undoing…",
+  "Annullamento…",
+  "Deshaciendo…"
+ ],
+ "Annulation incomplète :": [
+  "Undo incomplete:",
+  "Annullamento incompleto:",
+  "Deshacer incompleto:"
+ ],
+ "Opération annulée : les fichiers sont revenus à leur état d'avant.": [
+  "Operation undone: the files are back to how they were.",
+  "Operazione annullata: i file sono tornati com'erano.",
+  "Operación deshecha: los archivos han vuelto a su estado anterior."
+ ],
+ "Historique": [
+  "History",
+  "Cronologia",
+  "Historial"
+ ],
+ "Sombre": [
+  "Dark",
+  "Scuro",
+  "Oscuro"
+ ],
+ "Sable": [
+  "Sand",
+  "Sabbia",
+  "Arena"
+ ],
+ "Réglages": [
+  "Settings",
+  "Impostazioni",
+  "Ajustes"
+ ],
+ "Passer en ESL": [
+  "Make ESL",
+  "Rendi ESL",
+  "Pasar a ESL"
+ ],
+ "Annuler": [
+  "Undo",
+  "Annulla",
+  "Deshacer"
+ ],
+ "Vider": [
+  "Clear",
+  "Svuota",
+  "Vaciar"
+ ],
+ "éligible": [
+  "eligible",
+  "idoneo",
+  "apto"
+ ],
+ "à compacter": [
+  "to compact",
+  "da compattare",
+  "por compactar"
+ ],
+ "impossible": [
+  "impossible",
+  "impossibile",
+  "imposible"
+ ],
+ "déjà ESL": [
+  "already ESL",
+  "già ESL",
+  "ya ESL"
+ ],
+ "Choisissez un plugin dans la liste.": [
+  "Pick a plugin in the list.",
+  "Scegli un plugin nell'elenco.",
+  "Elige un plugin de la lista."
+ ],
+ "Fait": [
+  "Done",
+  "Fatto",
+  "Hecho"
+ ],
+ "Ce qui va changer": [
+  "What will change",
+  "Cosa cambierà",
+  "Qué va a cambiar"
+ ],
+ "Déjà un plugin léger (ESL)": [
+  "Already a light plugin (ESL)",
+  "Già un plugin leggero (ESL)",
+  "Ya es un plugin ligero (ESL)"
+ ],
+ "Rien à faire pour ce plugin.": [
+  "Nothing to do for this plugin.",
+  "Niente da fare per questo plugin.",
+  "Nada que hacer con este plugin."
+ ],
+ "Passage en ESL impossible": [
+  "Cannot make it ESL",
+  "Impossibile renderlo ESL",
+  "No se puede pasar a ESL"
+ ],
+ "Marquer ESL": [
+  "Flag ESL",
+  "Contrassegna ESL",
+  "Marcar ESL"
+ ],
+ "Ses FormID tiennent déjà dans la plage des plugins légers : seul le drapeau ESL de l'en-tête change (4 octets).": [
+  "Its FormIDs already fit the light plugin range: only the ESL flag in the header changes (4 bytes).",
+  "I suoi FormID rientrano già nell'intervallo dei plugin leggeri: cambia solo il flag ESL dell'intestazione (4 byte).",
+  "Sus FormID ya caben en el rango de los plugins ligeros: solo cambia la marca ESL de la cabecera (4 bytes)."
+ ],
+ "{n} plugin en dépend": [
+  "{n} plugin depends on it",
+  "{n} plugin ne dipende",
+  "{n} plugin depende de él"
+ ],
+ "{n} plugins en dépendent": [
+  "{n} plugins depend on it",
+  "{n} plugin ne dipendono",
+  "{n} plugins dependen de él"
+ ],
+ "Plugin illisible": [
+  "Unreadable plugin",
+  "Plugin illeggibile",
+  "Plugin ilegible"
+ ],
+ "Compactage impossible": [
+  "Cannot compact",
+  "Compattazione impossibile",
+  "No se puede compactar"
+ ],
+ "Avant une nouvelle partie.": [
+  "Before a new game.",
+  "Prima di una nuova partita.",
+  "Antes de una partida nueva."
+ ],
+ "Une sauvegarde de jeu où ce mod est déjà actif garde les anciens numéros : ses objets et ses quêtes seraient perdus.": [
+  "A saved game where this mod is already active keeps the old numbers: its items and quests would be lost.",
+  "Un salvataggio in cui questa mod è già attiva conserva i vecchi numeri: i suoi oggetti e le sue missioni andrebbero persi.",
+  "Una partida guardada en la que este mod ya está activo conserva los números antiguos: sus objetos y misiones se perderían."
+ ],
+ "Lecture du plugin…": [
+  "Reading the plugin…",
+  "Lettura del plugin…",
+  "Leyendo el plugin…"
+ ],
+ "{lo} à {hi}": [
+  "{lo} to {hi}",
+  "da {lo} a {hi}",
+  "{lo} a {hi}"
+ ],
+ "{n} enregistrement passe dans la plage des plugins légers ({range}).": [
+  "{n} record moves into the light plugin range ({range}).",
+  "{n} record passa nell'intervallo dei plugin leggeri ({range}).",
+  "{n} registro pasa al rango de los plugins ligeros ({range})."
+ ],
+ "{n} enregistrements passent dans la plage des plugins légers ({range}).": [
+  "{n} records move into the light plugin range ({range}).",
+  "{n} record passano nell'intervallo dei plugin leggeri ({range}).",
+  "{n} registros pasan al rango de los plugins ligeros ({range})."
+ ],
+ "Celui qui y est déjà garde son numéro.": [
+  "The one already in it keeps its number.",
+  "Quello che vi si trova già mantiene il suo numero.",
+  "El que ya está en él conserva su número."
+ ],
+ "Les {n} qui y sont déjà gardent leur numéro.": [
+  "The {n} already in it keep their numbers.",
+  "I {n} che vi si trovano già mantengono il loro numero.",
+  "Los {n} que ya están en él conservan su número."
+ ],
+ "Renuméroter les FormID du plugin": [
+  "Renumber the plugin's FormIDs",
+  "Rinumerare i FormID del plugin",
+  "Renumerar los FormID del plugin"
+ ],
+ "Voir moins": [
+  "Show less",
+  "Mostra meno",
+  "Ver menos"
+ ],
+ "Voir les {n}…": [
+  "Show all {n}…",
+  "Mostra tutti i {n}…",
+  "Ver los {n}…"
+ ],
+ "Plugins qui en dépendent": [
+  "Plugins that depend on it",
+  "Plugin che ne dipendono",
+  "Plugins que dependen de él"
+ ],
+ "Aucun plugin du dossier ne le déclare comme maître.": [
+  "No plugin in the folder lists it as a master.",
+  "Nessun plugin della cartella lo dichiara come master.",
+  "Ningún plugin de la carpeta lo declara como máster."
+ ],
+ "Mettre à jour les plugins qui en dépendent": [
+  "Update the plugins that depend on it",
+  "Aggiornare i plugin che ne dipendono",
+  "Actualizar los plugins que dependen de él"
+ ],
+ "{name} : {refs}": [
+  "{name}: {refs}",
+  "{name}: {refs}",
+  "{name}: {refs}"
+ ],
+ "{n} référence": [
+  "{n} reference",
+  "{n} riferimento",
+  "{n} referencia"
+ ],
+ "{n} références": [
+  "{n} references",
+  "{n} riferimenti",
+  "{n} referencias"
+ ],
+ "Visages et voix": [
+  "Faces and voice files",
+  "Volti e voci",
+  "Caras y voces"
+ ],
+ "Aucun fichier de visage (FaceGen) ni de voix nommé d'après ces FormID.": [
+  "No face (FaceGen) or voice file is named after these FormIDs.",
+  "Nessun file di volto (FaceGen) o di voce porta il nome di questi FormID.",
+  "Ningún archivo de cara (FaceGen) ni de voz lleva el nombre de estos FormID."
+ ],
+ "Renommer les visages et les voix": [
+  "Rename faces and voice files",
+  "Rinominare volti e voci",
+  "Renombrar caras y voces"
+ ],
+ "Ces fichiers portent le FormID dans leur nom : ils suivent la renumérotation.": [
+  "These files carry the FormID in their name: they follow the renumbering.",
+  "Questi file hanno il FormID nel nome: seguono la rinumerazione.",
+  "Estos archivos llevan el FormID en su nombre: siguen la renumeración."
+ ],
+ "Réglages SKSE à vérifier": [
+  "SKSE settings to check",
+  "Impostazioni SKSE da verificare",
+  "Ajustes de SKSE que revisar"
+ ],
+ "Ces fichiers citent le plugin, peut-être par ses FormID. eSLIFY ne les modifie pas : vérifiez-les après le compactage.": [
+  "These files mention the plugin, maybe by its FormIDs. eSLIFY does not change them: check them after compacting.",
+  "Questi file citano il plugin, forse tramite i suoi FormID. eSLIFY non li modifica: verificali dopo la compattazione.",
+  "Estos archivos citan el plugin, quizá por sus FormID. eSLIFY no los modifica: revísalos tras compactar."
+ ],
+ "Drapeau ESL posé dans l'en-tête du plugin.": [
+  "ESL flag set in the plugin's header.",
+  "Flag ESL impostato nell'intestazione del plugin.",
+  "Marca ESL puesta en la cabecera del plugin."
+ ],
+ "Scripts Papyrus : non vérifiés": [
+  "Papyrus scripts: not checked",
+  "Script Papyrus: non verificati",
+  "Scripts Papyrus: sin comprobar"
+ ],
+ "Sans l'outil pex, eSLIFY ne peut pas voir si des scripts demandent ces FormID par leur numéro. S'il y en a, ils ne trouveraient plus rien après le compactage : le compactage attend donc pex.": [
+  "Without the pex tool, eSLIFY cannot see whether scripts ask for these FormIDs by number. If some do, they would find nothing after compacting, so compacting waits for pex.",
+  "Senza lo strumento pex, eSLIFY non può vedere se degli script chiedono questi FormID tramite il numero. Se ce ne sono, dopo la compattazione non troverebbero più nulla: la compattazione aspetta quindi pex.",
+  "Sin la herramienta pex, eSLIFY no puede ver si algún script pide estos FormID por su número. Si los hay, no encontrarían nada tras compactar, así que la compactación espera a pex."
+ ],
+ "Installer pex…": [
+  "Install pex…",
+  "Installa pex…",
+  "Instalar pex…"
+ ],
+ "Scripts Papyrus": [
+  "Papyrus scripts",
+  "Script Papyrus",
+  "Scripts Papyrus"
+ ],
+ "pex cherche les scripts qui demandent ces FormID…": [
+  "pex is looking for scripts that ask for these FormIDs…",
+  "pex cerca gli script che chiedono questi FormID…",
+  "pex busca los scripts que piden estos FormID…"
+ ],
+ "Scripts Papyrus : lecture impossible": [
+  "Papyrus scripts: cannot read",
+  "Script Papyrus: lettura impossibile",
+  "Scripts Papyrus: no se pueden leer"
+ ],
+ "Scripts Papyrus : un numéro est calculé": [
+  "Papyrus scripts: a number is computed",
+  "Script Papyrus: un numero è calcolato",
+  "Scripts Papyrus: se calcula un número"
+ ],
+ "Un script calcule le FormID pendant le jeu : pex ne peut pas le corriger. Le compactage est refusé pour ce plugin.": [
+  "A script computes the FormID while the game runs: pex cannot fix it. Compacting is refused for this plugin.",
+  "Uno script calcola il FormID durante il gioco: pex non può correggerlo. La compattazione è rifiutata per questo plugin.",
+  "Un script calcula el FormID durante el juego: pex no puede corregirlo. Se rechaza compactar este plugin."
+ ],
+ "Aucun script ne demande ces FormID par leur numéro.": [
+  "No script asks for these FormIDs by number.",
+  "Nessuno script chiede questi FormID tramite il numero.",
+  "Ningún script pide estos FormID por su número."
+ ],
+ "Mettre à jour les scripts Papyrus": [
+  "Update the Papyrus scripts",
+  "Aggiornare gli script Papyrus",
+  "Actualizar los scripts Papyrus"
+ ],
+ "{n} appel à GetFormFromFile dans {s}.": [
+  "{n} GetFormFromFile call in {s}.",
+  "{n} chiamata a GetFormFromFile in {s}.",
+  "{n} llamada a GetFormFromFile en {s}."
+ ],
+ "{n} appels à GetFormFromFile dans {s}.": [
+  "{n} GetFormFromFile calls in {s}.",
+  "{n} chiamate a GetFormFromFile in {s}.",
+  "{n} llamadas a GetFormFromFile en {s}."
+ ],
+ "{n} script": [
+  "{n} script",
+  "{n} script",
+  "{n} script"
+ ],
+ "{n} scripts": [
+  "{n} scripts",
+  "{n} script",
+  "{n} scripts"
+ ],
+ "Les scripts rangés dans une archive .bsa sont extraits à côté, puis corrigés.": [
+  "Scripts stored in a .bsa archive are extracted next to it, then fixed.",
+  "Gli script contenuti in un archivio .bsa vengono estratti accanto, poi corretti.",
+  "Los scripts guardados en un archivo .bsa se extraen a su lado y luego se corrigen."
+ ],
+ "{name} est maintenant un plugin léger (ESL)": [
+  "{name} is now a light plugin (ESL)",
+  "{name} ora è un plugin leggero (ESL)",
+  "{name} ya es un plugin ligero (ESL)"
+ ],
+ "Copies de sauvegarde (.bak) à côté de chaque fichier.": [
+  "Backup copies (.bak) next to each file.",
+  "Copie di backup (.bak) accanto a ogni file.",
+  "Copias de seguridad (.bak) junto a cada archivo."
+ ],
+ "Plus aucun ancien FormID dans le plugin, ses dépendants et les scripts. Le plugin relu est un plugin léger.": [
+  "No old FormID is left in the plugin, its dependents or the scripts. Read back, the plugin is a light plugin.",
+  "Nessun vecchio FormID resta nel plugin, nei suoi dipendenti o negli script. Riletto, il plugin è un plugin leggero.",
+  "No queda ningún FormID antiguo en el plugin, sus dependientes ni los scripts. Releído, el plugin es un plugin ligero."
+ ],
+ "Seul le drapeau ESL de l'en-tête a changé.": [
+  "Only the ESL flag in the header changed.",
+  "È cambiato solo il flag ESL dell'intestazione.",
+  "Solo ha cambiado la marca ESL de la cabecera."
+ ],
+ "Tout se défait depuis ici ou depuis l'Historique.": [
+  "Everything can be undone here or from History.",
+  "Tutto si annulla da qui o dalla Cronologia.",
+  "Todo se deshace desde aquí o desde el Historial."
+ ],
+ "Annuler le compactage": [
+  "Undo compacting",
+  "Annulla la compattazione",
+  "Deshacer la compactación"
+ ],
+ "Copie de sauvegarde (.bak) de chaque fichier modifié": [
+  "Backup copy (.bak) of each changed file",
+  "Copia di backup (.bak) di ogni file modificato",
+  "Copia de seguridad (.bak) de cada archivo modificado"
+ ],
+ "{n} FormID renuméroté": [
+  "{n} FormID renumbered",
+  "{n} FormID rinumerato",
+  "{n} FormID renumerado"
+ ],
+ "{n} FormID renumérotés": [
+  "{n} FormIDs renumbered",
+  "{n} FormID rinumerati",
+  "{n} FormID renumerados"
+ ],
+ "{n} plugin dépendant": [
+  "{n} dependent plugin",
+  "{n} plugin dipendente",
+  "{n} plugin dependiente"
+ ],
+ "{n} plugins dépendants": [
+  "{n} dependent plugins",
+  "{n} plugin dipendenti",
+  "{n} plugins dependientes"
+ ],
+ "Détails": [
+  "Details",
+  "Dettagli",
+  "Detalles"
+ ],
+ "Enregistrements propres": [
+  "Own records",
+  "Record propri",
+  "Registros propios"
+ ],
+ "Après compactage": [
+  "After compacting",
+  "Dopo la compattazione",
+  "Tras compactar"
+ ],
+ "Maîtres": [
+  "Masters",
+  "Master",
+  "Másteres"
+ ],
+ "En-tête": [
+  "Header",
+  "Intestazione",
+  "Cabecera"
+ ],
+ "Opérations d'eSLIFY sur ce Mac": [
+  "eSLIFY operations on this Mac",
+  "Operazioni di eSLIFY su questo Mac",
+  "Operaciones de eSLIFY en este Mac"
+ ],
+ "Ouvrir le dossier": [
+  "Open the folder",
+  "Apri la cartella",
+  "Abrir la carpeta"
+ ],
+ "Opérations": [
+  "Operations",
+  "Operazioni",
+  "Operaciones"
+ ],
+ "Aucune opération pour l'instant.": [
+  "No operation yet.",
+  "Ancora nessuna operazione.",
+  "Aún no hay operaciones."
+ ],
+ "{name} compacté et marqué ESL": [
+  "{name} compacted and flagged ESL",
+  "{name} compattato e contrassegnato ESL",
+  "{name} compactado y marcado como ESL"
+ ],
+ "{n} plugin marqué ESL": [
+  "{n} plugin flagged ESL",
+  "{n} plugin contrassegnato ESL",
+  "{n} plugin marcado como ESL"
+ ],
+ "{n} plugins marqués ESL": [
+  "{n} plugins flagged ESL",
+  "{n} plugin contrassegnati ESL",
+  "{n} plugins marcados como ESL"
+ ],
+ "Annulée à {time}": [
+  "Undone at {time}",
+  "Annullata alle {time}",
+  "Deshecha a las {time}"
+ ],
+ "Réglages d'eSLIFY": [
+  "eSLIFY settings",
+  "Impostazioni di eSLIFY",
+  "Ajustes de eSLIFY"
+ ],
+ "Sécurité": [
+  "Safety",
+  "Sicurezza",
+  "Seguridad"
+ ],
+ "Copie de sauvegarde (.bak)": [
+  "Backup copy (.bak)",
+  "Copia di backup (.bak)",
+  "Copia de seguridad (.bak)"
+ ],
+ "Avant chaque modification, une copie du fichier est posée à côté de lui. L'Historique garde aussi sa propre copie.": [
+  "Before each change, a copy of the file is placed next to it. History also keeps its own copy.",
+  "Prima di ogni modifica, una copia del file viene messa accanto a esso. Anche la Cronologia conserva la propria copia.",
+  "Antes de cada cambio, se deja una copia del archivo a su lado. El Historial también guarda su propia copia."
+ ],
+ "Apparence": [
+  "Appearance",
+  "Aspetto",
+  "Apariencia"
+ ],
+ "Grain mat": [
+  "Matte grain",
+  "Grana opaca",
+  "Grano mate"
+ ],
+ "Un grain très fin sur les panneaux, en thème sombre seulement.": [
+  "A very fine grain on the panels, in the dark theme only.",
+  "Una grana finissima sui pannelli, solo con il tema scuro.",
+  "Un grano muy fino en los paneles, solo con el tema oscuro."
+ ],
+ "Outil pex {v}": [
+  "pex tool {v}",
+  "Strumento pex {v}",
+  "Herramienta pex {v}"
+ ],
+ "Supprimer": [
+  "Remove",
+  "Rimuovi",
+  "Eliminar"
+ ],
+ "Installer…": [
+  "Install…",
+  "Installa…",
+  "Instalar…"
+ ],
+ "Programme séparé, libre (GPL-3.0), écrit par cecell": [
+  "Separate free program (GPL-3.0), written by cecell",
+  "Programma separato e libero (GPL-3.0), scritto da cecell",
+  "Programa aparte y libre (GPL-3.0), escrito por cecell"
+ ],
+ "Téléchargé depuis GitHub seulement sur votre clic, empreinte vérifiée. eSLIFY marche aussi sans lui.": [
+  "Downloaded from GitHub only when you click, checksum verified. eSLIFY also works without it.",
+  "Scaricato da GitHub solo quando fai clic, impronta verificata. eSLIFY funziona anche senza.",
+  "Se descarga de GitHub solo cuando haces clic, con la huella comprobada. eSLIFY también funciona sin él."
+ ],
+ "Sources et licence": [
+  "Source and license",
+  "Sorgenti e licenza",
+  "Código y licencia"
+ ],
+ "Langue de l'interface": [
+  "Interface language",
+  "Lingua dell'interfaccia",
+  "Idioma de la interfaz"
+ ],
+ "Terminé": [
+  "Done",
+  "Fine",
+  "Listo"
+ ],
+ "Téléchargement et vérification…": [
+  "Downloading and checking…",
+  "Download e verifica…",
+  "Descargando y comprobando…"
+ ],
+ "Il trouve et corrige les scripts qui demandent un FormID par son numéro.": [
+  "It finds and fixes scripts that ask for a FormID by number.",
+  "Trova e corregge gli script che chiedono un FormID tramite il numero.",
+  "Encuentra y corrige los scripts que piden un FormID por su número."
+ ],
+ "Installé · {size}.": [
+  "Installed · {size}.",
+  "Installato · {size}.",
+  "Instalado · {size}."
+ ],
+ "Non installé · {size} à télécharger.": [
+  "Not installed · {size} to download.",
+  "Non installato · {size} da scaricare.",
+  "Sin instalar · {size} que descargar."
+ ],
+ "Réglages…": [
+  "Settings…",
+  "Impostazioni…",
+  "Ajustes…"
+ ],
+ "{n} déjà ESL": [
+  "{n} already ESL",
+  "{n} già ESL",
+  "{n} ya ESL"
+ ],
+ "Pas maintenant": [
+  "Not now",
+  "Non ora",
+  "Ahora no"
  ]
 }

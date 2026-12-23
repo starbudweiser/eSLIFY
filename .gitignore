@@ -33,3 +33,6 @@ ETAT.md
 # Swift
 .build/
 .swiftpm/
+
+# Travail local (maquettes, version de dev)
+dev/work/

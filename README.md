@@ -20,10 +20,19 @@ Light plugins (ESL-flagged) don't count toward the 254-plugin limit. But flaggin
 
 - Add plugins or whole folders (drag and drop supported).
 - For each plugin: status (eligible, not eligible, already ESL), number of new records, range of own FormIDs.
-- Clear reason when a plugin is not eligible (FormIDs to compact in xEdit, header 1.71 needed…).
+- Clear reason when a plugin is not eligible as is.
+- Compacts the FormIDs of a plugin that is not eligible, then flags it: dependent plugins, face and voice files and Papyrus scripts are updated too (scripts with the optional pex tool).
+- Shows what will change before writing, and undoes any operation from History.
 - Flags the eligible plugins of the selection (or the whole list) in one click.
 - Optional **.bak backup** of each file before modification.
 - Interface in **English, French, Italian and Spanish** (follows your Mac's language; can be changed in the app).
+
+### What's new in 2.1.0
+
+- eSLIFY now compacts FormIDs itself. A plugin whose own FormIDs are too high becomes a light plugin without a trip through xEdit.
+- Plugins that depend on it are updated too, along with face and voice files named after a FormID.
+- Papyrus scripts that ask for a FormID by number (GetFormFromFile) are fixed by [pex](https://github.com/cecell/skqe-papyrus-tools), an optional free tool (GPL-3.0) that is downloaded only when you click. Without pex, eSLIFY still flags eligible plugins but does not compact.
+- Before writing anything, the app shows what will change. The History view undoes any operation afterwards, byte for byte.
 
 ### What's new in 1.3.0
 
@@ -54,7 +63,7 @@ A Mac with **Apple Silicon** (M1 or later), **macOS 15 Sequoia** or later. Nativ
 
 1. Click **Add plugins** or **Add a folder** (or drop files on the window).
 2. Read the status of each plugin; select one to see the detailed reason.
-3. Keep **Create a backup copy** checked and click **FLAG ESL (n)**.
+3. Keep **Backup copy (.bak)** on and click **Make ESL (n)**.
 
 ### Updates
 
@@ -78,12 +87,15 @@ English, French, Spanish and Italian. The app follows your Mac's preferred langu
 
 ### FAQ
 
-**A plugin is "Not eligible".**  
-Its own FormIDs are too high: compact them in xEdit first (Compact FormIDs for ESL), then try again.
+**A plugin is "to compact".**  
+Its own FormIDs are too high. eSLIFY can compact them: install pex in Settings, select the plugin, read what will change, then click **Make ESL**. Do it before starting a new game, because a save where the mod is already active keeps the old numbers.
+
+**A plugin is "impossible".**  
+It adds new cells or worldspaces, has more than 2048 records of its own, or holds geometry records (NAVM, LAND). The reason is shown in the Details panel.
 
 ## License
 
-Released under the **MIT License**: free to use, modify and share. Part of the **Skyrim Mac Toolkit**, a set of modding tools built for Skyrim players on Mac. See [LICENSE](LICENSE).
+Released under the **MIT License**: free to use, modify and share. Part of the **Skyrim Mac Toolkit**, a set of modding tools built for Skyrim players on Mac. See [LICENSE](LICENSE). The optional pex tool is a separate program by cecell under GPL-3.0 ([source and license](https://github.com/cecell/skqe-papyrus-tools)); eSLIFY only runs it and contains none of its code.
 
 ---
 
@@ -103,10 +115,19 @@ Les plugins légers (drapeau ESL) ne comptent pas dans la limite de 254 plugins.
 
 - Ajoutez des plugins ou des dossiers entiers (glisser-déposer accepté).
 - Pour chaque plugin : statut (éligible, non éligible, déjà ESL), nombre de nouveaux enregistrements, plage des FormID propres.
-- Raison claire quand un plugin n'est pas éligible (FormID à compacter dans xEdit, en-tête 1.71 nécessaire…).
+- Raison claire quand un plugin n'est pas éligible tel quel.
+- Compacte les FormID d'un plugin non éligible, puis le marque : plugins dépendants, fichiers de visage et de voix et scripts Papyrus sont mis à jour aussi (les scripts avec l'outil facultatif pex).
+- Montre ce qui va changer avant d'écrire, et défait n'importe quelle opération depuis l'Historique.
 - Marque en un clic les plugins éligibles de la sélection (ou de toute la liste).
 - **Sauvegarde .bak** facultative de chaque fichier avant modification.
 - Interface en **français, anglais, italien et espagnol** (suit la langue du Mac ; modifiable dans l'appli).
+
+### Nouveautés de la 2.1.0
+
+- eSLIFY compacte maintenant les FormID lui-même. Un plugin dont les FormID propres sont trop élevés devient un plugin léger sans passer par xEdit.
+- Les plugins qui en dépendent sont mis à jour aussi, comme les fichiers de visage et de voix nommés d'après un FormID.
+- Les scripts Papyrus qui demandent un FormID par son numéro (GetFormFromFile) sont corrigés par [pex](https://github.com/cecell/skqe-papyrus-tools), un outil libre et facultatif (GPL-3.0), téléchargé seulement quand vous cliquez. Sans pex, eSLIFY marque toujours les plugins éligibles, mais ne compacte pas.
+- Avant d'écrire quoi que ce soit, l'appli montre ce qui va changer. L'Historique défait ensuite n'importe quelle opération, à l'octet près.
 
 ### Nouveautés de la 1.3.0
 
@@ -137,12 +158,15 @@ Un Mac **Apple Silicon** (M1 ou plus récent), **macOS 15 Sequoia** ou plus réc
 
 1. Cliquez sur **Ajouter des plugins** ou **Ajouter un dossier** (ou déposez les fichiers sur la fenêtre).
 2. Lisez le statut de chaque plugin ; sélectionnez-en un pour voir la raison détaillée.
-3. Laissez **Créer une copie de sauvegarde** coché et cliquez sur **MARQUER ESL (n)**.
+3. Laissez **Copie de sauvegarde (.bak)** activée et cliquez sur **Passer en ESL (n)**.
 
 ### Questions fréquentes
 
-**Un plugin est « Non éligible ».**  
-Ses FormID propres sont trop élevés : compactez-les d'abord dans xEdit (Compact FormIDs for ESL), puis recommencez.
+**Un plugin est « à compacter ».**  
+Ses FormID propres sont trop élevés. eSLIFY peut les compacter : installez pex dans les Réglages, choisissez le plugin, lisez ce qui va changer, puis cliquez sur **Passer en ESL**. Faites-le avant une nouvelle partie, car une sauvegarde où le mod est déjà actif garde les anciens numéros.
+
+**Un plugin est « impossible ».**  
+Il ajoute des cellules ou des worldspaces, a plus de 2048 enregistrements propres, ou contient des enregistrements de géométrie (NAVM, LAND). La raison s'affiche dans le panneau Détails.
 
 ### Compiler depuis les sources
 
@@ -154,4 +178,4 @@ Nécessite Xcode (Swift 6). Depuis le dossier du dépôt :
 
 ### Licence
 
-Publié sous **licence MIT** : libre d'utilisation, de modification et de partage. Fait partie du **Skyrim Mac Toolkit**, un ensemble d'outils de modding pensés pour les joueurs de Skyrim sur Mac.
+Publié sous **licence MIT** : libre d'utilisation, de modification et de partage. Fait partie du **Skyrim Mac Toolkit**, un ensemble d'outils de modding pensés pour les joueurs de Skyrim sur Mac. L'outil facultatif pex est un programme séparé, écrit par cecell sous GPL-3.0 ([sources et licence](https://github.com/cecell/skqe-papyrus-tools)) : eSLIFY se contente de le lancer et n'en contient aucune ligne.

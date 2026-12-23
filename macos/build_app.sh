@@ -2,6 +2,7 @@
 # Compile la version Swift de eSLIFY et assemble « eSLIFY.app » à la racine du projet,
 # avec l'icône, l'identifiant de bundle habituel et la signature stable (_tools/sign_app.sh).
 # Usage : macos/build_app.sh [dossier de sortie]   (par défaut : racine du projet)
+#         ESLIFY_DEV=1 macos/build_app.sh             version de dev « eSLIFY Dev » (bundle …dev) dans dev/work/build
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,9 +10,16 @@ ROOT="$(cd "$HERE/.." && pwd)"
 OUT_DIR="${1:-$ROOT}"
 APP_NAME="eSLIFY"
 BUNDLE_ID="local.stephan.eslify"  # inchangé d'une version à l'autre : macOS garde les autorisations
-VERSION="2.0.2"
+VERSION="2.1.0"
+APP_FILE="$APP_NAME"
+if [ "${ESLIFY_DEV:-}" = "1" ]; then
+    OUT_DIR="${1:-$ROOT/dev/work/build}"
+    BUNDLE_ID="$BUNDLE_ID.dev"
+    APP_FILE="$APP_NAME Dev"
+    mkdir -p "$OUT_DIR"
+fi
+APP="$OUT_DIR/$APP_FILE.app"
 ICON="$ROOT/assets/icon.icns"
-APP="$OUT_DIR/$APP_NAME.app"
 
 [[ -f "$ICON" ]] || { echo "❌ Introuvable : $ICON" >&2; exit 1; }
 

@@ -2,6 +2,24 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
+## 2.1.0
+
+**English**
+
+- eSLIFY now compacts FormIDs itself. A plugin whose own FormIDs are too high becomes a light plugin without a trip through xEdit.
+- Plugins that depend on it are updated too, along with face and voice files named after a FormID.
+- Papyrus scripts that ask for a FormID by number (GetFormFromFile) are fixed by pex, an optional free tool (GPL-3.0) that is downloaded only when you click. Without pex, eSLIFY still flags eligible plugins but does not compact.
+- Before writing anything, the app shows what will change. The History view undoes any operation afterwards, byte for byte.
+- New three-panel layout.
+
+**Français**
+
+- eSLIFY compacte maintenant les FormID lui-même. Un plugin dont les FormID propres sont trop élevés devient un plugin léger sans passer par xEdit.
+- Les plugins qui en dépendent sont mis à jour aussi, comme les fichiers de visage et de voix nommés d'après un FormID.
+- Les scripts Papyrus qui demandent un FormID par son numéro (GetFormFromFile) sont corrigés par pex, un outil libre et facultatif (GPL-3.0), téléchargé seulement quand vous cliquez. Sans pex, eSLIFY marque toujours les plugins éligibles, mais ne compacte pas.
+- Avant d'écrire quoi que ce soit, l'appli montre ce qui va changer. L'Historique défait ensuite n'importe quelle opération, à l'octet près.
+- Nouvelle présentation en trois panneaux.
+
 ## 2.0.0
 
 **English**

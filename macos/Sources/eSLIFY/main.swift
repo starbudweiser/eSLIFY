@@ -1,32 +1,39 @@
-// Point d'entrée : fenêtre AppKit unique (860 × 560, redimensionnable) qui héberge l'interface SwiftUI.
+// Point d'entrée : fenêtre AppKit unique (1180 × 740, redimensionnable) qui héberge l'interface SwiftUI, bandeau sHADEX
+// de 52 px avec les boutons de fenêtre du système.
 
 import AppKit
 import EslCore
 import SwiftUI
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var window: NSWindow!
     let model = AppModel()
     var config = Config.load()
     var launchURLs: [URL] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        Socle.apply()
+        model.applyTheme()
+        model.chooseLanguage = { [weak self] code in self?.setLanguage(code) }
         // « e » dans le bleu du logo
         Socle.brand("eSLIFY", color: Color(red: 0x2e / 255, green: 0x8a / 255, blue: 0xd0 / 255))
         buildMenu()
 
         let host = NSHostingView(rootView: ContentView(model: model))
+        host.sizingOptions = []   // la fenêtre garde sa taille : le contenu ne l'agrandit pas
         window = NSWindow(contentRect: NSRect(origin: .zero, size: WINDOW_SIZE),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         window.title = "eSLIFY"
         window.contentView = host
         window.isReleasedWhenClosed = false
         window.backgroundColor = NSColor(Socle.C.bg)
-        window.contentMinSize = NSSize(width: 640, height: 420)
+        window.contentMinSize = NSSize(width: 1040, height: 620)
         window.setContentSize(WINDOW_SIZE)
         window.socleCenter()
+        window.setFrameAutosaveName("eSLIFY.main")   // taille et position retrouvées au lancement suivant
+        window.delegate = self
+        WindowChrome.apply(window)
+        DispatchQueue.main.async { [self] in WindowChrome.placeButtons(window) }
         // Essais en arrière-plan : ESLIFY_QUIET=1 lance l'appli sans prendre le focus
         if ProcessInfo.processInfo.environment["ESLIFY_QUIET"] != nil {
             window.orderBack(nil)
@@ -55,6 +62,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    func windowDidResize(_ notification: Notification) { WindowChrome.placeButtons(window) }
+    func windowDidBecomeKey(_ notification: Notification) { WindowChrome.placeButtons(window) }
+    func windowDidResignKey(_ notification: Notification) { WindowChrome.placeButtons(window) }
+    func windowDidExitFullScreen(_ notification: Notification) { WindowChrome.placeButtons(window) }
+
     func application(_ application: NSApplication, open urls: [URL]) {
         if model.rows.isEmpty && window == nil { launchURLs += urls } else { model.addPaths(urls) }
     }
@@ -64,10 +76,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: Langue
 
     /// Change la langue (code ou « auto »), la mémorise et retraduit l'interface.
-    @objc func chooseLanguage(_ sender: NSMenuItem) {
-        let choice = Config.normalize(sender.representedObject as? String)
-        config["language"] = choice
-        Config.save(config)
+    @objc func chooseLanguage(_ sender: NSMenuItem) { setLanguage(sender.representedObject as? String) }
+
+    func setLanguage(_ code: String?) {
+        let choice = Config.normalize(code)
+        model.config["language"] = choice
+        Config.save(model.config)
+        config = model.config
         I18n.setLang(Config.resolve(choice))
         model.retranslate()
         buildMenu()
@@ -75,6 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func showAbout(_ sender: Any?) { About.show() }
+    @objc func showSettings(_ sender: Any?) { model.showSettings = true }
 
     private func buildMenu() {
         let main = NSMenu()
@@ -83,6 +99,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Pas de couleur dans les menus : le nom de l'appli y est en texte normal
         let about = appMenu.addItem(withTitle: L("À propos d'eSLIFY"), action: #selector(showAbout), keyEquivalent: "")
         about.target = self
+        appMenu.addItem(.separator())
+        let prefs = appMenu.addItem(withTitle: L("Réglages…"), action: #selector(showSettings), keyEquivalent: ",")
+        prefs.target = self
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: L("Masquer eSLIFY"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         let others = appMenu.addItem(withTitle: L("Masquer les autres"),

@@ -1,4 +1,5 @@
-// État de l'appli : liste des plugins analysés, sélection, message sous le tableau, marquage.
+// État de l'appli : liste des plugins, plugin choisi et son plan (ce qui va changer), opérations en cours,
+// historique et annulation, outil pex, réglages (sauvegarde .bak, thème, grain mat).
 
 import AppKit
 import EslCore
@@ -8,118 +9,313 @@ import SwiftUI
 struct PluginRow: Identifiable {
     var res: Eligibility
     var id: URL { res.url }
+
+    enum Status { case eligible, compact, impossible, esl }
+    var status: Status {
+        res.alreadyESL ? .esl : res.eligible ? .eligible : res.compactable ? .compact : .impossible
+    }
 }
 
-enum Tone { case none, success, danger }
+/// Plan du plugin choisi : calculé à blanc (plugin, dépendants, fichiers liés) puis scripts (pex).
+struct PlanState {
+    var url: URL
+    var plan: CompactPlan?
+    var scripts: [PexTool.ScriptRef]?
+    var scriptsError: String?
+    var error: String?
+    var loading = true
+
+    /// Appels de scripts qui visent un FormID déplacé.
+    var affected: [PexTool.ScriptRef] {
+        guard let plan, let scripts else { return [] }
+        let objects = plan.objectMap
+        return scripts.filter { $0.formID.map { objects[$0 & 0xFFFFFF] != nil } ?? false }
+    }
+    var dynamic: [PexTool.ScriptRef] { scripts?.filter { $0.formID == nil } ?? [] }
+}
+
+/// Opération en cours (bloc d'attente).
+struct Running {
+    var title: String
+    var detail: String
+    var progress: Double
+}
 
 @MainActor @Observable
 final class AppModel {
+    enum MainView: Hashable { case plugins, history }
+
+    var view: MainView = .plugins
     var rows: [PluginRow] = []
-    var selection: Set<URL> = [] { didSet { if selection != oldValue { selectionChanged() } } }
-    var keepBackup = true
-    var tone: Tone = .none
-    var message = ""
-    var tick = 0  // change à chaque retraduction (changement de langue)
-
-    // Dialogues
+    var selected: URL? { didSet { if selected != oldValue { refreshPlan() } } }
+    var planState: PlanState?
+    var running: Running?
+    /// Dernière opération réussie pour un plugin (vue « Fait »).
+    var done: [URL: EslOperation] = [:]
+    var operations: [EslOperation] = []
+    var notice: String?
+    var failure: String?
     var confirming = false
-    var confirmText = ""
-    var failureText: String?
+    var showSettings = false
+    var pexInstalled = PexTool.isInstalled
+    var pexProgress: Double?
+    var pexError: String?
+    var tick = 0  // change à chaque retraduction
 
-    init() { message = hint }
+    var config: [String: Any] = Config.load()
+    let history = History()
+
+    init() { operations = history.list() }
+
+    // MARK: Réglages
+
+    var keepBackup: Bool {
+        get { (config["backup"] as? Bool) ?? true }
+        set { config["backup"] = newValue; Config.save(config) }
+    }
+    var grain: Bool {
+        get { (config["grain"] as? Bool) ?? true }
+        set { config["grain"] = newValue; Config.save(config) }
+    }
+    var isLight: Bool { (config["theme"] as? String) == "light" }
+
+    func applyTheme() { Socle.apply(isLight ? .light : .dark) }
+
+    func toggleTheme() {
+        config["theme"] = isLight ? "dark" : "light"
+        Config.save(config)
+        applyTheme()
+    }
+
+    // MARK: Liste
 
     var hint: String { L("Ajoutez ou glissez-déposez des fichiers .ESP, .ESM, .ESL ou un dossier.") }
 
-    // MARK: Ajout
-
     func addPaths(_ paths: [URL]) {
-        let known = Set(rows.map(\.id))
-        var seen = known
+        var seen = Set(rows.map(\.id))
         let files = pluginFiles(in: paths).filter { seen.insert($0).inserted }
         guard !files.isEmpty else { return }
-        // Analyse hors du fil principal (un dossier peut contenir des centaines de plugins)
         Task {
             let results = await Task.detached(priority: .userInitiated) { files.map { checkEligibilitySafe($0) } }.value
             rows += results.map(PluginRow.init)
+            if selected == nil { selected = rows.first(where: { $0.status == .compact })?.id ?? rows.first?.id }
         }
     }
 
     func clear() {
         rows = []
-        selection = []
-        tone = .none
-        message = hint
+        selected = nil
+        planState = nil
+        done = [:]
     }
 
-    // MARK: Sélection et message
+    var selectedRow: PluginRow? { rows.first { $0.id == selected } }
 
-    /// Une seule ligne choisie : verdict et en-tête ; sinon le message reste, sans couleur (comme la version Python).
-    func selectionChanged() {
-        tone = .none
-        guard selection.count == 1, let r = rows.first(where: { $0.id == selection.first })?.res else { return }
-        let extra = r.hedrVersion != 0 ? "  " + L("En-tête {version}, {n} maître(s).", ["version": pyFloat(r.hedrVersion), "n": r.masters]) : ""
-        message = L("{name} : {reason}", ["name": r.url.lastPathComponent, "reason": r.reason]) + extra
+    /// Dossier commun des plugins de la liste (titre du panneau), ou nil.
+    var folderLabel: String {
+        let dirs = Set(rows.map { $0.id.deletingLastPathComponent() })
+        guard dirs.count == 1, let d = dirs.first else { return L("Plugins") }
+        let parent = d.deletingLastPathComponent().lastPathComponent
+        return parent.isEmpty ? d.lastPathComponent : "\(parent) · \(d.lastPathComponent)"
     }
 
-    /// Plugins éligibles parmi la sélection (ou toute la liste si rien n'est sélectionné).
-    var targets: [Eligibility] {
-        let chosen = selection.isEmpty ? rows : rows.filter { selection.contains($0.id) }
-        return chosen.map(\.res).filter(\.eligible)
+    var subtitle: String {
+        guard !rows.isEmpty else { return hint }
+        let c = { (s: PluginRow.Status) in self.rows.filter { $0.status == s }.count }
+        var parts = [P(rows.count, "{n} plugin", "{n} plugins")]
+        if c(.eligible) > 0 { parts.append(P(c(.eligible), "{n} éligible", "{n} éligibles")) }
+        if c(.compact) > 0 { parts.append(P(c(.compact), "{n} à compacter", "{n} à compacter")) }
+        if c(.impossible) > 0 { parts.append(P(c(.impossible), "{n} impossible", "{n} impossibles")) }
+        if c(.esl) > 0 { parts.append(P(c(.esl), "{n} déjà ESL", "{n} déjà ESL")) }
+        return parts.joined(separator: " · ")
     }
 
-    var applyTitle: String {
-        let n = targets.count
-        return n > 0 ? L("MARQUER ESL ({n})", ["n": n]) : L("MARQUER ESL")
+    /// Plugins que le bouton principal passe en ESL : éligibles, et à compacter si pex est installé.
+    var targets: [PluginRow] {
+        rows.filter { $0.status == .eligible || ($0.status == .compact && pexInstalled && !blocked.contains($0.id)) }
+    }
+    /// Plugins à compacter dont le plan a montré un obstacle (refus, script au numéro calculé) : hors du bouton principal.
+    var blocked: Set<URL> = []
+
+    private var masterCache: [URL: [String]] = [:]
+    /// Noms des maîtres d'un plugin (lus une fois).
+    func masters(_ url: URL) -> [String] {
+        if let m = masterCache[url] { return m }
+        let m = (try? FileHandle(forReadingFrom: url)).flatMap { h -> [String]? in
+            defer { try? h.close() }
+            guard let head = try? h.read(upToCount: 24), head.count == 24 else { return nil }
+            let size = Int(UInt32(head[4]) | UInt32(head[5]) << 8 | UInt32(head[6]) << 16 | UInt32(head[7]) << 24)
+            guard let rest = try? h.read(upToCount: size) else { return nil }
+            return try? readMasters(head + rest).masters
+        } ?? []
+        masterCache[url] = m
+        return m
     }
 
-    // MARK: Marquage
+    var applyTitle: String { L("Passer en ESL ({n})", ["n": targets.count]) }
+
+    func reload(_ url: URL) {
+        if let i = rows.firstIndex(where: { $0.id == url }) { rows[i] = PluginRow(res: checkEligibilitySafe(url)) }
+    }
+
+    // MARK: Plan
+
+    func refreshPlan() {
+        guard let row = selectedRow, row.status == .compact else { planState = nil; return }
+        let url = row.id
+        planState = PlanState(url: url)
+        let pex = pexInstalled
+        Task {
+            let result: (CompactPlan?, String?) = await Task.detached(priority: .userInitiated) {
+                do { return (try planCompaction(url), nil) } catch { return (nil, "\(error)") }
+            }.value
+            guard planState?.url == url else { return }
+            planState?.plan = result.0
+            planState?.error = result.1
+            if pex, let plan = result.0, plan.problems.isEmpty {
+                let scan: ([PexTool.ScriptRef]?, String?) = await Task.detached(priority: .userInitiated) {
+                    do { return (try PexTool.refs(data: url.deletingLastPathComponent(), plugin: url.lastPathComponent), nil) } catch {
+                        return (nil, "\(error)")
+                    }
+                }.value
+                guard planState?.url == url else { return }
+                planState?.scripts = scan.0
+                planState?.scriptsError = scan.1
+            }
+            planState?.loading = false
+            if let st = planState, st.url == url {
+                let bad = st.error != nil || !(st.plan?.problems.isEmpty ?? true) || !st.dynamic.isEmpty || st.scriptsError != nil
+                if bad { blocked.insert(url) } else { blocked.remove(url) }
+            }
+        }
+    }
+
+    // MARK: Passage en ESL
 
     func askConfirmation() {
-        let todo = targets
-        guard !todo.isEmpty else { return }
-        confirmText = L("Marquer {n} plugin(s) comme ESL ?", ["n": todo.count]) + "\n\n"
-            + todo.prefix(15).map { $0.url.lastPathComponent }.joined(separator: "\n") + (todo.count > 15 ? "\n…" : "") + "\n\n"
-            + (keepBackup ? L("Une copie .bak de chaque fichier est créée avant modification.") : L("Aucune copie de sauvegarde ne sera créée."))
+        guard !targets.isEmpty, running == nil else { return }
         confirming = true
+    }
+
+    var confirmText: String {
+        let t = targets
+        let flags = t.filter { $0.status == .eligible }.count, compacts = t.count - flags
+        var parts: [String] = []
+        if flags > 0 { parts.append(P(flags, "{n} plugin éligible sera marqué ESL.", "{n} plugins éligibles seront marqués ESL.")) }
+        if compacts > 0 {
+            parts.append(P(compacts, "{n} plugin sera compacté puis marqué ESL, avec ses plugins dépendants et ses scripts.",
+                           "{n} plugins seront compactés puis marqués ESL, avec leurs plugins dépendants et leurs scripts."))
+        }
+        parts.append(keepBackup ? L("Une copie .bak de chaque fichier est posée à côté de lui.") : L("Aucune copie .bak ne sera posée à côté des fichiers."))
+        parts.append(L("Tout se défait depuis l'Historique."))
+        return parts.joined(separator: "\n\n")
     }
 
     func apply() {
         let todo = targets
-        guard !todo.isEmpty else { return }
-        var done = 0
-        var errors: [String] = []
-        for r in todo {
-            do {
-                if keepBackup { try backup(r.url) }
-                if try inspectAndFlagESL(r.url, applyFix: true).modified { done += 1 }
-                if let i = rows.firstIndex(where: { $0.id == r.url }) { rows[i] = PluginRow(res: checkEligibilitySafe(r.url)) }
-            } catch {
-                errors.append(L("{name} : {reason}", ["name": r.url.lastPathComponent, "reason": Self.describe(error)]))
+        guard !todo.isEmpty, running == nil else { return }
+        let keep = keepBackup, history = history
+        let flags = todo.filter { $0.status == .eligible }.map(\.id)
+        let compacts = todo.filter { $0.status == .compact }.map(\.id)
+        running = Running(title: L("Passage en ESL…"), detail: "", progress: 0)
+        Task {
+            var errors: [String] = []
+            if !flags.isEmpty {
+                running?.detail = P(flags.count, "Marquage de {n} plugin", "Marquage de {n} plugins")
+                let r = await Task.detached { try? flagPlugins(flags, keepBackup: keep, history: history) }.value
+                errors += r?.errors ?? [L("Marquage impossible.")]
+                for u in flags { reload(u); if let op = r?.op { done[u] = op } }
             }
-        }
-        selection = []
-        let text = L("{n} plugin(s) marqué(s) ESL.", ["n": done])
-        tone = errors.isEmpty ? .success : .danger
-        message = text + (errors.isEmpty ? "" : " " + L("{n} échec(s).", ["n": errors.count]))
-        if !errors.isEmpty {
-            failureText = text + "\n\n" + L("Échecs :") + "\n" + errors.prefix(15).joined(separator: "\n")
+            for (i, url) in compacts.enumerated() {
+                let name = url.lastPathComponent
+                running = Running(title: L("Compactage de {name}…", ["name": name]), detail: L("Lecture du plugin"),
+                                  progress: Double(i) / Double(compacts.count))
+                let outcome: Result<EslOperation, Error> = await Task.detached {
+                    do {
+                        let plan = try planCompaction(url)
+                        let refs = try PexTool.refs(data: url.deletingLastPathComponent(), plugin: name)
+                        let op = try compactPlugin(plan, scripts: refs, keepBackup: keep, history: history) { stage, f in
+                            Task { @MainActor in self.progress(stage, f, index: i, of: compacts.count) }
+                        }
+                        return .success(op)
+                    } catch { return .failure(error) }
+                }.value
+                switch outcome {
+                case .success(let op): done[url] = op
+                case .failure(let e): errors.append(L("{name} : {reason}", ["name": name, "reason": "\(e)"]))
+                }
+                reload(url)
+                for dep in dependents(of: url) { reload(url.deletingLastPathComponent().appendingPathComponent(dep)) }
+            }
+            running = nil
+            operations = history.list()
+            refreshPlan()
+            if !errors.isEmpty { failure = errors.prefix(10).joined(separator: "\n\n") }
         }
     }
 
-    static func describe(_ error: Error) -> String {
-        if let e = error as? PluginError { return e.description }
-        let ns = error as NSError
-        if ns.domain == NSPOSIXErrorDomain { return String(cString: strerror(Int32(ns.code))) }
-        return ns.localizedFailureReason ?? ns.localizedDescription
+    private func progress(_ stage: CompactStage, _ f: Double, index: Int, of count: Int) {
+        guard running != nil else { return }
+        running?.detail = switch stage {
+        case .plugin: L("Renumérotation des FormID du plugin")
+        case .dependents: L("Mise à jour des plugins dépendants")
+        case .assets: L("Renommage des visages et des voix")
+        case .scripts: L("pex corrige les scripts Papyrus")
+        case .verify: L("Vérification")
+        }
+        running?.progress = (Double(index) + f) / Double(max(count, 1))
+    }
+
+    // MARK: Historique
+
+    func undo(_ op: EslOperation) {
+        guard running == nil else { return }
+        running = Running(title: L("Annulation…"), detail: op.plugins.joined(separator: ", "), progress: 0.5)
+        let history = history
+        Task {
+            let r: String? = await Task.detached { do { _ = try history.undo(op); return nil } catch { return "\(error)" } }.value
+            running = nil
+            operations = history.list()
+            for s in op.saved { reload(URL(fileURLWithPath: s.original)) }
+            for (u, o) in done where o.id == op.id { done[u] = nil }
+            refreshPlan()
+            if let r { failure = L("Annulation incomplète :") + "\n" + r } else { notice = L("Opération annulée : les fichiers sont revenus à leur état d'avant.") }
+        }
+    }
+
+    // MARK: pex
+
+    func installPex() {
+        guard pexProgress == nil else { return }
+        pexProgress = 0
+        pexError = nil
+        Task {
+            do {
+                try await PexTool.install { p in Task { @MainActor in self.pexProgress = p } }
+            } catch {
+                pexError = "\(error)"
+            }
+            pexProgress = nil
+            pexInstalled = PexTool.isInstalled
+            refreshPlan()
+        }
+    }
+
+    func removePex() {
+        PexTool.remove()
+        pexInstalled = PexTool.isInstalled
+        refreshPlan()
     }
 
     // MARK: Langue
 
-    /// Retraduit l'interface : les verdicts sont recalculés dans la langue active.
+    /// Choix mémorisé (« auto » ou un code) ; le changement passe par le délégué (menus à refaire).
+    var languageChoice: String { Config.choice(config) }
+    var chooseLanguage: ((String) -> Void)?
+
     func retranslate() {
         tick += 1
         rows = rows.map { PluginRow(res: checkEligibilitySafe($0.id)) }
-        if selection.isEmpty { tone = .none; message = hint } else { selectionChanged() }
+        refreshPlan()
     }
 }
-

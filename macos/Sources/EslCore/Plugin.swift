@@ -235,8 +235,12 @@ public struct Eligibility {
     public var maxObject: UInt32?
     public var hedrVersion = 0.0
     public var newCells = 0
+    /// Enregistrements propres de géométrie (NAVM, LAND) : le compactage les refuse.
+    public var ownBlobs = 0
     public var dependents: [String] = []
     public var eligible = false
+    /// Non éligible tel quel, mais eSLIFY peut compacter ses FormID puis le marquer ESL.
+    public var compactable = false
     public var reason = ""
 
     public init(url: URL, reason: String = "") {
@@ -288,6 +292,7 @@ public func checkEligibility(_ url: URL, dependents given: [String]? = nil) thro
             res.minObject = res.minObject.map { min($0, obj) } ?? obj
             res.maxObject = res.maxObject.map { max($0, obj) } ?? obj
             if sig == CELL || sig == WRLD { res.newCells += 1 }
+            if BLOB_RECORDS.contains(String(decoding: sig, as: UTF8.self)) { res.ownBlobs += 1 }
         }
         p += 24 + sz
     }
@@ -300,11 +305,11 @@ public func checkEligibility(_ url: URL, dependents given: [String]? = nil) thro
         res.reason = L("Ajoute {n} cellule(s) ou worldspace(s) : le jeu gère mal les nouvelles cellules d'un plugin ESL (modifications perdues, objets qui disparaissent).",
                        ["n": res.newCells])
     } else if let hi = res.maxObject, hi > ESL_MAX_OBJECT {
-        res.reason = L("FormID propre trop élevé ({max} > {limit}). Compactez les FormID dans xEdit avant de le marquer ESL.",
-                       ["max": String(format: "%06X", hi), "limit": String(format: "%03X", ESL_MAX_OBJECT)])
+        res.reason = L("FormID propre trop élevé ({max} > {limit}).", ["max": String(format: "%06X", hi), "limit": String(format: "%03X", ESL_MAX_OBJECT)])
+        compactVerdict(&res)
     } else if let lo = res.minObject, lo < ESL_MIN_OBJECT_OLD, res.hedrVersion < HEDR_VERSION_171 {
-        res.reason = L("FormID propre sous 0x800 ({min}) avec un en-tête {version} : il faut un en-tête 1.71 (xEdit) pour que le jeu l'accepte.",
-                       ["min": String(format: "%06X", lo), "version": pyFloat(res.hedrVersion)])
+        res.reason = L("FormID propre sous 0x800 ({min}) avec un en-tête {version}.", ["min": String(format: "%06X", lo), "version": pyFloat(res.hedrVersion)])
+        compactVerdict(&res)
     } else if !res.dependents.isEmpty {
         res.eligible = true
         res.reason = L("Éligible, mais {n} plugin(s) en dépendent ({names}) : ne compactez plus ses FormID après le marquage, ils casseraient.",
@@ -315,6 +320,18 @@ public func checkEligibility(_ url: URL, dependents given: [String]? = nil) thro
         res.reason = L("Éligible.")
     }
     return res
+}
+
+/// FormID hors de la plage légère : eSLIFY peut-il les compacter ? Complète la raison dans les deux cas.
+func compactVerdict(_ res: inout Eligibility) {
+    if res.ownBlobs > 0 {
+        res.reason += " " + L("Compactage impossible : il contient des enregistrements de géométrie (NAVM, LAND).")
+    } else if res.newRecords > ESL_SLOTS {
+        res.reason += " " + L("{n} enregistrements propres : un plugin léger en accepte {max} au plus.", ["n": res.newRecords, "max": ESL_SLOTS])
+    } else {
+        res.compactable = true
+        res.reason += " " + L("eSLIFY peut compacter ses FormID, puis le marquer ESL.")
+    }
 }
 
 /// Comme checkEligibility, mais une erreur devient un verdict « non éligible » avec son explication (jamais d'exception).

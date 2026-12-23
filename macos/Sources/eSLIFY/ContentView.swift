@@ -61,8 +61,8 @@ struct ContentView: View {
             ShadexBand(name: "eSLIFY", version: version.isEmpty ? nil : version) {
                 ShadexSwitch(options: [(AppModel.MainView.plugins, L("Plugins")), (.history, L("Historique"))], selection: $model.view)
             } trailing: {
-                Button(model.isLight ? "☾ " + L("Sombre") : "☀︎ " + L("Sable")) { model.toggleTheme() }.buttonStyle(ShadexButtonStyle())
-                Button(L("Réglages")) { model.showSettings = true }.buttonStyle(ShadexButtonStyle())
+                Button(model.isLight ? "☾ " + L("Sombre") : "☀︎ " + L("Sable")) { model.toggleTheme() }.buttonStyle(ShadexButtonStyle()).fixedSize()
+                Button(L("Réglages")) { model.showSettings = true }.buttonStyle(ShadexButtonStyle()).fixedSize()
             }
             switch model.view {
             case .plugins: PluginsPage(model: model)
@@ -114,9 +114,9 @@ struct PluginsPage: View {
                     .disabledLook(model.targets.isEmpty || model.running != nil)
             }
             HStack(spacing: Shadex.gap) {
-                list.esPanel(grain: model.grain).frame(width: 300)
+                list.esPanel(grain: model.grain).frame(width: Look.listWidth)
                 CenterPanel(model: model).esPanel(grain: model.grain)
-                DetailsPanel(model: model).esPanel(grain: model.grain).frame(width: 260)
+                DetailsPanel(model: model).esPanel(grain: model.grain).frame(width: Look.detailsWidth)
             }
             .padding([.horizontal, .bottom], Shadex.margin)
         }
@@ -126,7 +126,7 @@ struct PluginsPage: View {
         VStack(alignment: .leading, spacing: 0) {
             ShadexPanelHeading(text: model.folderLabel)
             if model.rows.isEmpty {
-                Text(model.hint).font(.system(size: 13)).foregroundStyle(Socle.C.textMuted).fixedSize(horizontal: false, vertical: true)
+                Text(model.hint).font(.app(size: 13)).foregroundStyle(Socle.C.textMuted).fixedSize(horizontal: false, vertical: true)
             }
             ScrollView {
                 LazyVStack(spacing: 2) {
@@ -191,21 +191,21 @@ struct StepCard<Trailing: View>: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
-            Text(number).font(.system(size: 11, weight: .bold))
+            Text(number).font(.app(size: 11, weight: .bold))
                 .foregroundStyle(style == .ok ? Socle.C.textStrong : Socle.C.textMuted)
-                .frame(width: 22, height: 22)
+                .textFrame(width: 22, height: 22)
                 .background(style == .ok ? Shadex.mix(Socle.C.success, 0.35, over: Socle.C.surface) : Socle.C.bgSunken,
                             in: RoundedRectangle(cornerRadius: 7, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(Socle.C.textStrong)
+                Text(title).font(.app(size: 13, weight: .semibold)).foregroundStyle(Socle.C.textStrong)
                 if !detail.isEmpty {
-                    Text(detail).font(.system(size: 13)).foregroundStyle(Socle.C.textMuted).fixedSize(horizontal: false, vertical: true)
+                    Text(detail).font(.app(size: 13)).foregroundStyle(Socle.C.textMuted).fixedSize(horizontal: false, vertical: true)
                 }
                 if !lines.isEmpty {
                     VStack(alignment: .leading, spacing: 2) {
                         ForEach(lines.indices, id: \.self) { i in
-                            Text(lines[i]).font(.system(size: 12, design: .monospaced)).foregroundStyle(Socle.C.text)
-                                .lineLimit(1).truncationMode(.middle)
+                            Text(lines[i]).font(.app(size: 12, design: .monospaced)).foregroundStyle(Socle.C.text)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .padding(.top, 5)
@@ -234,7 +234,7 @@ struct StepCard<Trailing: View>: View {
 
 struct Count: View {
     let n: Int
-    var body: some View { Text(fmtInt(n)).font(.system(size: 13, weight: .semibold)).monospacedDigit().foregroundStyle(Socle.C.textStrong) }
+    var body: some View { Text(fmtInt(n)).font(.app(size: 13, weight: .semibold)).monospacedDigit().foregroundStyle(Socle.C.textStrong) }
 }
 
 /// Encadré coloré (avertissement, erreur, réussite) : titre en gras puis texte.
@@ -245,8 +245,8 @@ struct NoteBlock: View {
     var text: String = ""
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.system(size: 13, weight: .bold)).foregroundStyle(Socle.C.textStrong)
-            if !text.isEmpty { Text(text).font(.system(size: 13)).foregroundStyle(Socle.C.text).fixedSize(horizontal: false, vertical: true) }
+            Text(title).font(.app(size: 13, weight: .bold)).foregroundStyle(Socle.C.textStrong)
+            if !text.isEmpty { Text(text).font(.app(size: 13)).foregroundStyle(Socle.C.text).fixedSize(horizontal: false, vertical: true) }
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -280,7 +280,7 @@ struct CenterPanel: View {
                 content(row)
             } else {
                 Text(model.rows.isEmpty ? model.hint : L("Choisissez un plugin dans la liste."))
-                    .font(.system(size: 13)).foregroundStyle(Socle.C.textMuted)
+                    .font(.app(size: 13)).foregroundStyle(Socle.C.textMuted)
                 Spacer(minLength: 0)
             }
         }
@@ -362,7 +362,7 @@ struct CenterPanel: View {
             StepCard(number: "1", title: L("Renuméroter les FormID du plugin"), detail: detail1, lines: lines) { Count(n: plan.moved.count) }
             if plan.moved.count > 3 {
                 Button(showAll ? L("Voir moins") : L("Voir les {n}…", ["n": plan.moved.count])) { showAll.toggle() }
-                    .buttonStyle(.plain).font(.system(size: 13)).foregroundStyle(Socle.C.accent).padding(.leading, 44).padding(.top, -4)
+                    .buttonStyle(.plain).font(.app(size: 13)).foregroundStyle(Socle.C.accent).padding(.leading, 44).padding(.top, -4)
             }
             if plan.dependents.isEmpty {
                 StepCard(number: "2", title: L("Plugins qui en dépendent"), detail: L("Aucun plugin du dossier ne le déclare comme maître."),
@@ -437,7 +437,7 @@ struct CenterPanel: View {
             }
             Spacer(minLength: 0)
             HStack(spacing: 10) {
-                Text(L("Tout se défait depuis ici ou depuis l'Historique.")).font(.system(size: 13)).foregroundStyle(Socle.C.textMuted)
+                Text(L("Tout se défait depuis ici ou depuis l'Historique.")).font(.app(size: 13)).foregroundStyle(Socle.C.textMuted)
                 Spacer(minLength: 8)
                 Button(op.kind == .compact ? L("Annuler le compactage") : L("Annuler")) { model.undo(op) }.buttonStyle(ShadexButtonStyle())
             }
@@ -448,7 +448,7 @@ struct CenterPanel: View {
 
     private var backupToggle: some View {
         Toggle(isOn: Binding(get: { model.keepBackup }, set: { model.keepBackup = $0 })) {
-            Text(L("Copie de sauvegarde (.bak) de chaque fichier modifié")).font(.system(size: 13)).foregroundStyle(Socle.C.text)
+            Text(L("Copie de sauvegarde (.bak) de chaque fichier modifié")).font(.app(size: 13)).foregroundStyle(Socle.C.text)
         }
         .toggleStyle(LeadingShadexToggle())
         .padding(.top, 10)
@@ -510,8 +510,8 @@ struct DetailsPanel: View {
 
     private func item(_ title: String, _ value: String, mono: Bool = false, muted: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.system(size: 11)).foregroundStyle(Socle.C.textMuted)
-            Text(value.isEmpty ? "—" : value).font(mono ? .system(size: 12, design: .monospaced) : .system(size: 13))
+            Text(title).font(.app(size: 11)).foregroundStyle(Socle.C.textMuted)
+            Text(value.isEmpty ? "—" : value).font(mono ? .app(size: 12, design: .monospaced) : .app(size: 13))
                 .foregroundStyle(muted ? Socle.C.textMuted : Socle.C.text).textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -535,7 +535,7 @@ struct HistoryPage: View {
                 if let run = model.running { ShadexWaitBlock(title: run.title, detail: run.detail, progress: run.progress).padding(.bottom, 8) }
                 if model.operations.isEmpty {
                     ShadexPanelHeading(text: L("Opérations"))
-                    Text(L("Aucune opération pour l'instant.")).font(.system(size: 13)).foregroundStyle(Socle.C.textMuted)
+                    Text(L("Aucune opération pour l'instant.")).font(.app(size: 13)).foregroundStyle(Socle.C.textMuted)
                 }
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
@@ -575,13 +575,13 @@ struct HistoryPage: View {
         let detail = op.kind == .compact ? summary(op) : op.plugins.prefix(6).joined(separator: ", ") + (op.plugins.count > 6 ? "…" : "")
         return HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(op.undone == nil ? Socle.C.textStrong : Socle.C.textMuted)
-                Text(time + " · " + detail).font(.system(size: 13)).foregroundStyle(Socle.C.textMuted).lineLimit(2)
+                Text(title).font(.app(size: 13, weight: .semibold)).foregroundStyle(op.undone == nil ? Socle.C.textStrong : Socle.C.textMuted)
+                Text(time + " · " + detail).font(.app(size: 13)).foregroundStyle(Socle.C.textMuted).lineLimit(2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if let u = op.undone {
                 Text(L("Annulée à {time}", ["time": DateFormatter.localizedString(from: u, dateStyle: .none, timeStyle: .short)]))
-                    .font(.system(size: 12)).foregroundStyle(Socle.C.textMuted)
+                    .font(.app(size: 12)).foregroundStyle(Socle.C.textMuted)
             } else {
                 Button(L("Annuler")) { model.undo(op) }.buttonStyle(ShadexButtonStyle()).disabledLook(model.running != nil)
             }

@@ -2,6 +2,18 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
+## 2.1.1
+
+**English**
+
+- New "Highly legible font" setting (Atkinson Hyperlegible Next), with a text size choice right below it: 100, 115, 130 or 150 %.
+- New interface size setting (90 to 150 %): the whole window grows or shrinks at once. Shortcuts ⌥ + / ⌥ − / ⌥ 0, also in the View menu.
+
+**Français**
+
+- Nouveau réglage « Police très lisible » (Atkinson Hyperlegible Next), avec juste dessous le choix de la taille du texte : 100, 115, 130 ou 150 %.
+- Nouveau réglage de la taille de l'interface (90 à 150 %) : toute la fenêtre grandit ou rétrécit d'un bloc. Raccourcis ⌥ + / ⌥ − / ⌥ 0, aussi dans le menu Présentation.
+
 ## 2.1.0
 
 **English**

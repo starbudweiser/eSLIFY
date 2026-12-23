@@ -10,7 +10,7 @@ ROOT="$(cd "$HERE/.." && pwd)"
 OUT_DIR="${1:-$ROOT}"
 APP_NAME="eSLIFY"
 BUNDLE_ID="local.stephan.eslify"  # inchangé d'une version à l'autre : macOS garde les autorisations
-VERSION="2.1.0"
+VERSION="2.1.1"
 APP_FILE="$APP_NAME"
 if [ "${ESLIFY_DEV:-}" = "1" ]; then
     OUT_DIR="${1:-$ROOT/dev/work/build}"
@@ -38,6 +38,9 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/$APP_NAME"
 cp "$ICON" "$APP/Contents/Resources/icon.icns"
+# Police très lisible (Atkinson Hyperlegible Next, licence OFL) et sa licence
+mkdir -p "$APP/Contents/Resources/fonts"
+cp "$ROOT/assets/fonts/AtkinsonHyperlegibleNext.ttf" "$ROOT/assets/fonts/OFL.txt" "$APP/Contents/Resources/fonts/"
 # Langues déclarées : les panneaux système (choix de dossier…) suivent la langue du Mac
 for lang in fr en it es; do mkdir -p "$APP/Contents/Resources/$lang.lproj"; done
 cat > "$APP/Contents/Info.plist" <<PLIST

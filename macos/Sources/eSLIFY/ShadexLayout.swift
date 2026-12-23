@@ -53,9 +53,9 @@ struct ShadexBand<Center: View, Trailing: View>: View {
     var body: some View {
         ZStack {
             HStack(spacing: 6) {
-                Text(branded: name).font(.system(size: 19, weight: .bold)).foregroundStyle(Socle.C.textStrong).lineLimit(1)
+                Text(branded: name).font(.app(size: 19, weight: .bold)).foregroundStyle(Socle.C.textStrong).lineLimit(1)
                 if let version {
-                    Text(version).font(.system(size: 11)).monospacedDigit().foregroundStyle(Socle.C.textMuted).offset(y: 2)
+                    Text(version).font(.app(size: 11)).monospacedDigit().foregroundStyle(Socle.C.textMuted).offset(y: 2)
                 }
                 Spacer(minLength: 0)
                 HStack(spacing: 8) { trailing }
@@ -81,7 +81,7 @@ struct ShadexSwitch<Value: Hashable>: View {
                 let (value, label) = options[i]
                 let on = value == selection
                 Button { selection = value } label: {
-                    Text(label).font(.system(size: 13, weight: on ? .semibold : .regular))
+                    Text(label).font(.app(size: 13, weight: on ? .semibold : .regular))
                         .foregroundStyle(on ? Socle.C.textStrong : Socle.C.textMuted)
                         .padding(.horizontal, 10).padding(.vertical, 4)
                         .frame(minWidth: 104)
@@ -109,7 +109,7 @@ struct ShadexButtonStyle: ButtonStyle {
         case .primary: (configuration.isPressed ? Socle.C.accentFillPressed : Socle.C.accentFill, Socle.C.onAccentFill)
         case .danger: (Socle.C.dangerBg, Socle.C.dangerSoft)
         }
-        return configuration.label.font(.system(size: 13)).lineLimit(1).foregroundStyle(ink)
+        return configuration.label.font(.app(size: 13)).lineLimit(1).foregroundStyle(ink)
             .padding(.horizontal, 14).padding(.vertical, 6).frame(minWidth: 92)
             .background(fill, in: RoundedRectangle(cornerRadius: Shadex.controlRadius, style: .continuous))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
@@ -126,8 +126,8 @@ struct ShadexPageTitle<Actions: View>: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Text(branded: title).font(.system(size: 18, weight: .bold)).foregroundStyle(Socle.C.textStrong).lineLimit(1).fixedSize()
-            Text(subtitle).font(.system(size: 13)).foregroundStyle(Socle.C.textMuted).lineLimit(1).truncationMode(.tail)
+            Text(branded: title).font(.app(size: 18, weight: .bold)).foregroundStyle(Socle.C.textStrong).lineLimit(1).fixedSize()
+            Text(subtitle).font(.app(size: 13)).foregroundStyle(Socle.C.textMuted).lineLimit(1).truncationMode(.tail)
             Spacer(minLength: 8)
             HStack(spacing: 8) { actions }.fixedSize()
         }
@@ -152,7 +152,7 @@ extension View {
 struct ShadexPanelHeading: View {
     let text: String
     var body: some View {
-        Text(text).font(.system(size: 11, weight: .semibold)).foregroundStyle(Socle.C.textMuted).padding(.bottom, 8)
+        Text(text).font(.app(size: 11, weight: .semibold)).foregroundStyle(Socle.C.textMuted).padding(.bottom, 8)
     }
 }
 
@@ -169,10 +169,10 @@ struct ShadexListRow: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 3).fill(color).frame(width: 9, height: 9)
-                Text(name).font(.system(size: 13, weight: selected ? .semibold : .regular))
+                Text(name).font(.app(size: 13, weight: selected ? .semibold : .regular))
                     .foregroundStyle(selected ? Socle.C.textStrong : Socle.C.text).lineLimit(1).truncationMode(.tail)
                 Spacer(minLength: 4)
-                if !tag.isEmpty { Text(tag).font(.system(size: 10.5, weight: .medium)).foregroundStyle(Socle.C.textMuted).lineLimit(1) }
+                if !tag.isEmpty { Text(tag).font(.app(size: 10.5, weight: .medium)).foregroundStyle(Socle.C.textMuted).lineLimit(1) }
             }
             .padding(6)
             .background(selected ? Socle.C.surfaceSelected : (hover ? Socle.C.surfaceHover : .clear),
@@ -190,7 +190,7 @@ struct ShadexListRow: View {
 struct ShadexUserBubble: View {
     let text: String
     var body: some View {
-        Text(text).font(.system(size: 13)).foregroundStyle(Socle.C.textStrong)
+        Text(text).font(.app(size: 13)).foregroundStyle(Socle.C.textStrong)
             .padding(.horizontal, 12).padding(.vertical, 7)
             .background(Shadex.mix(Socle.C.success, 0.30, over: Socle.C.surface),
                         in: UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 18, bottomTrailingRadius: 4, topTrailingRadius: 18, style: .continuous))
@@ -205,7 +205,7 @@ struct ShadexReplyBubble<Content: View>: View {
     @ViewBuilder let content: Content
     var body: some View {
         VStack(alignment: .leading, spacing: 4) { content }
-            .font(.system(size: 13))
+            .font(.app(size: 13))
             .padding(.horizontal, 12).padding(.vertical, 10)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(fill, in: UnevenRoundedRectangle(topLeadingRadius: 18, bottomLeadingRadius: 4, bottomTrailingRadius: 18, topTrailingRadius: 18, style: .continuous))
@@ -277,7 +277,7 @@ struct ShadexSheetContent<Content: View, Footer: View>: View {
     @ViewBuilder let footer: Footer
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(branded: title).font(.system(size: 19, weight: .bold)).foregroundStyle(Socle.C.textStrong).padding(.bottom, 14)
+            Text(branded: title).font(.app(size: 19, weight: .bold)).foregroundStyle(Socle.C.textStrong).padding(.bottom, 14)
             ScrollView { VStack(alignment: .leading, spacing: 0) { content } }.scrollBounceBehavior(.basedOnSize)
             HStack(spacing: 8) { Spacer(); footer }
         }
@@ -306,8 +306,8 @@ struct ShadexRow<Control: View>: View {
     var body: some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.system(size: 13)).foregroundStyle(Socle.C.text)
-                if !detail.isEmpty { Text(detail).font(.system(size: 12)).foregroundStyle(Socle.C.textMuted) }
+                Text(title).font(.app(size: 13)).foregroundStyle(Socle.C.text)
+                if !detail.isEmpty { Text(detail).font(.app(size: 12)).foregroundStyle(Socle.C.textMuted) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             control

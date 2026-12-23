@@ -25,6 +25,7 @@ Light plugins (ESL-flagged) don't count toward the 254-plugin limit. But flaggin
 - Shows what will change before writing, and undoes any operation from History.
 - Flags the eligible plugins of the selection (or the whole list) in one click.
 - Optional **.bak backup** of each file before modification.
+- Highly legible font option (Atkinson Hyperlegible Next), text size and interface size settings.
 - Interface in **English, French, Italian and Spanish** (follows your Mac's language; can be changed in the app).
 
 ### What's new in 2.1.0
@@ -120,6 +121,7 @@ Les plugins légers (drapeau ESL) ne comptent pas dans la limite de 254 plugins.
 - Montre ce qui va changer avant d'écrire, et défait n'importe quelle opération depuis l'Historique.
 - Marque en un clic les plugins éligibles de la sélection (ou de toute la liste).
 - **Sauvegarde .bak** facultative de chaque fichier avant modification.
+- Option de police très lisible (Atkinson Hyperlegible Next), réglages de la taille du texte et de l'interface.
 - Interface en **français, anglais, italien et espagnol** (suit la langue du Mac ; modifiable dans l'appli).
 
 ### Nouveautés de la 2.1.0

@@ -79,6 +79,35 @@ final class AppModel {
     }
     var isLight: Bool { (config["theme"] as? String) == "light" }
 
+    // Lecture : police très lisible, taille du texte, taille de l'interface (Look.swift, InterfaceZoom.swift)
+    var legibleFont: Bool {
+        get { (config["legibleFont"] as? Bool) ?? false }
+        set { config["legibleFont"] = newValue; Config.save(config); applyLook() }
+    }
+    var textSize: Double {
+        get { (config["textSize"] as? Double) ?? 1 }
+        set { config["textSize"] = newValue; Config.save(config); applyLook() }
+    }
+    /// Taille de l'interface choisie (enregistrée) et taille affichée (la plus grande qui tienne dans l'écran).
+    var zoom: Double { (config["zoom"] as? Double) ?? 1 }
+    var shownZoom: Double = 1
+    /// Appelé quand la taille affichée change : la fenêtre suit (délégué).
+    var onZoom: (() -> Void)?
+
+    func applyLook() { Look.apply(legible: legibleFont, textScale: textSize); tick += 1 }
+
+    func setZoom(_ level: Double) {
+        config["zoom"] = level
+        Config.save(config)
+        shownZoom = InterfaceZoom.fitting(level, in: Look.screenArea, base: Look.base)
+        onZoom?()
+    }
+
+    /// ⌥ + / ⌥ − / ⌥ 0 : taille suivante, précédente, ou 100 %.
+    func zoom(_ step: Int) {
+        setZoom(InterfaceZoom.next(from: shownZoom, step: step, in: InterfaceZoom.available(in: Look.screenArea, base: Look.base)))
+    }
+
     func applyTheme() { Socle.apply(isLight ? .light : .dark) }
 
     func toggleTheme() {

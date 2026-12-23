@@ -19,18 +19,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         Socle.brand("eSLIFY", color: Color(red: 0x2e / 255, green: 0x8a / 255, blue: 0xd0 / 255))
         buildMenu()
 
-        let host = NSHostingView(rootView: ContentView(model: model))
+        // Lecture : police très lisible, taille du texte, taille de l'interface (la plus grande qui tienne dans l'écran)
+        model.applyLook()
+        model.shownZoom = InterfaceZoom.fitting(model.zoom, in: Look.screenArea, base: Look.base)
+        let zoom = CGFloat(model.shownZoom)
+        WindowChrome.scale = zoom
+        model.onZoom = { [weak self] in
+            guard let self, let w = self.window else { return }
+            InterfaceZoom.resize(w, to: CGFloat(self.model.shownZoom), base: Look.base)
+        }
+        let host = NSHostingView(rootView: ZoomedRoot(model: model))
         host.sizingOptions = []   // la fenêtre garde sa taille : le contenu ne l'agrandit pas
-        window = NSWindow(contentRect: NSRect(origin: .zero, size: WINDOW_SIZE),
-                          styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+        window = ZoomableWindow(contentRect: NSRect(origin: .zero, size: WINDOW_SIZE),
+                                styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         window.title = "eSLIFY"
         window.contentView = host
         window.isReleasedWhenClosed = false
         window.backgroundColor = NSColor(Socle.C.bg)
-        window.contentMinSize = NSSize(width: 1040, height: 620)
-        window.setContentSize(WINDOW_SIZE)
+        window.contentMinSize = NSSize(width: Look.base.width * zoom, height: Look.base.height * zoom)
+        window.setContentSize(NSSize(width: (WINDOW_SIZE.width * zoom).rounded(), height: (WINDOW_SIZE.height * zoom).rounded()))
         window.socleCenter()
-        window.setFrameAutosaveName("eSLIFY.main")   // taille et position retrouvées au lancement suivant
+        // ⌥ + / ⌥ − / ⌥ 0 (⌘ aussi) : taille de l'interface ; pendant une saisie, ⌥ garde son usage
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] e in
+            guard let self, let step = InterfaceZoom.shortcut(e) else { return e }
+            self.model.zoom(step)
+            return nil
+        }
         window.delegate = self
         WindowChrome.apply(window)
         DispatchQueue.main.async { [self] in WindowChrome.placeButtons(window) }
@@ -91,6 +105,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc func showAbout(_ sender: Any?) { About.show() }
     @objc func showSettings(_ sender: Any?) { model.showSettings = true }
+    @objc func zoomIn() { model.zoom(1) }
+    @objc func zoomOut() { model.zoom(-1) }
+    @objc func zoomReset() { model.zoom(0) }
 
     private func buildMenu() {
         let main = NSMenu()
@@ -135,6 +152,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         for (code, label) in Config.menuLangs { add(label, code) }
         langItem.submenu = langMenu
         main.addItem(langItem)
+
+        let viewItem = NSMenuItem()
+        let viewMenu = NSMenu(title: L("Présentation"))
+        InterfaceZoom.addMenuItems(to: viewMenu, titles: (L("Agrandir"), L("Réduire l'interface"), L("Taille réelle")), target: self,
+                                   actions: (#selector(zoomIn), #selector(zoomOut), #selector(zoomReset)))
+        viewItem.submenu = viewMenu
+        main.addItem(viewItem)
 
         let winItem = NSMenuItem()
         let winMenu = NSMenu(title: L("Fenêtre"))

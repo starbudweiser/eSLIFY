@@ -86,6 +86,8 @@ English, French, Spanish and Italian. The app follows your Mac's preferred langu
 
 💬 Help and community: [Skyrim Mac Toolkit Discord](https://discord.gg/jRS4rvynx6) · bug reports: [GitHub Issues](https://github.com/starbudweiser/eSLIFY/issues).
 
+♥ eSLIFY is free. If it helps you, you can [support the project](https://github.com/sponsors/starbudweiser).
+
 ### FAQ
 
 **A plugin is "to compact".**  
@@ -107,6 +109,8 @@ Released under the **MIT License**: free to use, modify and share. Part of the *
 🍏 *Appli Mac native écrite en Swift, signée et notarisée par Apple.*
 
 💬 Aide et communauté : [Discord du Skyrim Mac Toolkit](https://discord.gg/jRS4rvynx6)
+
+♥ eSLIFY est gratuit. S'il vous rend service, vous pouvez [soutenir le projet](https://github.com/sponsors/starbudweiser).
 
 ### À quoi ça sert
 

@@ -176,6 +176,26 @@ final class CompactTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: face.appendingPathComponent("00001234.NIF").path))
     }
 
+    /// Deux compactages modifient le même dépendant : annuler le premier d'abord effacerait le second, c'est refusé.
+    func testUndoOlderOperationSharingAFileIsRefused() throws {
+        let m1 = try write("M1.esp", plugin([rec("GLOB", 0x0100_1000)]))
+        let m2 = try write("M2.esp", plugin([rec("GLOB", 0x0100_1100)]))
+        let d = try write("D.esp", plugin([rec("WEAP", 0x0200_0900, sub("DATA", le32(0x0000_1000) + le32(0x0100_1100)))],
+                                          masters: ["M1.esp", "M2.esp"]))
+        let before = (try Data(contentsOf: m1), try Data(contentsOf: d))
+        let op1 = try compactPlugin(try planCompaction(m1), scripts: [], keepBackup: false, history: history)
+        Thread.sleep(forTimeInterval: 0.01)
+        let op2 = try compactPlugin(try planCompaction(m2), scripts: [], keepBackup: false, history: history)
+        let after = try Data(contentsOf: d)
+        XCTAssertThrowsError(try history.undo(op1))
+        XCTAssertEqual(try Data(contentsOf: d), after)                 // rien n'a été touché
+        XCTAssertNil(history.list().last?.undone)
+        _ = try history.undo(op2)
+        _ = try history.undo(op1)
+        XCTAssertEqual(try Data(contentsOf: m1), before.0)
+        XCTAssertEqual(try Data(contentsOf: d), before.1)
+    }
+
     func testDynamicScriptRefBlocks() throws {
         let plan = try planCompaction(try write("A.esp", samplePlugin()), dependents: [])
         let dyn = PexTool.ScriptRef(file: "x.pex", function: "f", kind: "dynamic", formID: nil)

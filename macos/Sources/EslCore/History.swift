@@ -75,9 +75,24 @@ public final class History: @unchecked Sendable {
         }.sorted { $0.date > $1.date }
     }
 
+    /// Pourquoi une opération ne peut pas encore être annulée (nil : elle peut). Une opération plus récente, non
+    /// annulée, qui a touché les mêmes fichiers ou scripts, doit l'être d'abord : remettre la copie d'avant
+    /// l'ancienne effacerait son travail et laisserait des références vers des FormID qui n'existent plus.
+    public func blocker(for op: EslOperation) -> String? {
+        let files = Set(op.saved.map(\.original)), scripts = Set(op.scriptNames ?? [])
+        let later = list().filter {
+            $0.id != op.id && $0.undone == nil && $0.date > op.date
+                && (!files.isDisjoint(with: $0.saved.map(\.original)) || !scripts.isDisjoint(with: $0.scriptNames ?? []))
+        }
+        guard !later.isEmpty else { return nil }
+        return L("Annulez d'abord les opérations plus récentes qui ont modifié les mêmes fichiers : {names}.",
+                 ["names": later.flatMap(\.plugins).joined(separator: ", ")])
+    }
+
     /// Défait une opération : scripts (journaux de pex, du dernier au premier), renommages, puis fichiers d'origine.
     /// Les erreurs sont rassemblées : on remet tout ce qui peut l'être.
     public func undo(_ op: EslOperation) throws -> EslOperation {
+        if let why = blocker(for: op) { throw PluginError(why) }
         var errors: [String] = []
         let dir = folder(op.id)
         for j in op.journals.reversed() {

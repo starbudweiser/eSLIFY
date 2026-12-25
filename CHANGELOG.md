@@ -2,6 +2,16 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
+## Non publié
+
+**English**
+
+- History: an operation can no longer be undone while a newer one has changed the same files or scripts (for example two compacted masters sharing a dependent plugin). Undo the newer one first; otherwise its changes were lost.
+
+**Français**
+
+- Historique : une opération ne peut plus être annulée tant qu'une plus récente a modifié les mêmes fichiers ou scripts (par exemple deux maîtres compactés qui partagent un plugin dépendant). Annulez d'abord la plus récente ; sinon son travail était perdu.
+
 ## 2.1.2
 
 **English**

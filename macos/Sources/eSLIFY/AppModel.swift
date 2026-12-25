@@ -299,6 +299,7 @@ final class AppModel {
 
     func undo(_ op: EslOperation) {
         guard running == nil else { return }
+        if let why = history.blocker(for: op) { failure = why; return }
         running = Running(title: L("Annulation…"), detail: op.plugins.joined(separator: ", "), progress: 0.5)
         let history = history
         Task {

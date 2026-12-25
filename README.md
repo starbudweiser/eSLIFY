@@ -23,7 +23,7 @@ Light plugins (ESL-flagged) don't count toward the 254-plugin limit. But flaggin
 - Clear reason when a plugin is not eligible as is.
 - Compacts the FormIDs of a plugin that is not eligible, then flags it: dependent plugins, face and voice files and Papyrus scripts are updated too (scripts with the optional pex tool).
 - Shows what will change before writing, and undoes any operation from History.
-- Flags the eligible plugins of the selection (or the whole list) in one click.
+- One button flags every eligible plugin in the list, and compacts the others when pex is installed.
 - Optional **.bak backup** of each file before modification.
 - Highly legible font option (Atkinson Hyperlegible Next), text size and interface size settings.
 - Interface in **English, French, Italian and Spanish** (follows your Mac's language; can be changed in the app).
@@ -44,8 +44,8 @@ Light plugins (ESL-flagged) don't count toward the 254-plugin limit. But flaggin
 
 ### Screenshots
 
-![Eligibility check of a whole Data folder](docs/screenshots/02_check.png)
-*Eligibility check of a whole Data folder*
+![What will change before compacting a plugin](docs/screenshots/02_check.png)
+*What will change before compacting a plugin (sample plugins)*
 
 ## Install
 
@@ -68,7 +68,7 @@ A Mac with **Apple Silicon** (M1 or later), **macOS 15 Sequoia** or later. Nativ
 
 ### Updates
 
-The app checks once a day whether a newer release exists on GitHub and offers to open the Nexus page, remind you later or skip that version. Nothing is downloaded or installed automatically. The full history is in [CHANGELOG.md](CHANGELOG.md).
+The app checks once a day whether a newer release exists on GitHub and offers to install it and relaunch, remind you later or skip that version. Nothing is downloaded or installed until you click. The full history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Build
 
@@ -123,7 +123,7 @@ Les plugins légers (drapeau ESL) ne comptent pas dans la limite de 254 plugins.
 - Raison claire quand un plugin n'est pas éligible tel quel.
 - Compacte les FormID d'un plugin non éligible, puis le marque : plugins dépendants, fichiers de visage et de voix et scripts Papyrus sont mis à jour aussi (les scripts avec l'outil facultatif pex).
 - Montre ce qui va changer avant d'écrire, et défait n'importe quelle opération depuis l'Historique.
-- Marque en un clic les plugins éligibles de la sélection (ou de toute la liste).
+- Un seul bouton marque tous les plugins éligibles de la liste, et compacte les autres quand pex est installé.
 - **Sauvegarde .bak** facultative de chaque fichier avant modification.
 - Option de police très lisible (Atkinson Hyperlegible Next), réglages de la taille du texte et de l'interface.
 - Interface en **français, anglais, italien et espagnol** (suit la langue du Mac ; modifiable dans l'appli).
@@ -144,12 +144,12 @@ Les plugins légers (drapeau ESL) ne comptent pas dans la limite de 254 plugins.
 
 ### Mises à jour
 
-L'appli vérifie une fois par jour si une version plus récente existe sur GitHub et propose d'ouvrir la page Nexus, de rappeler plus tard ou d'ignorer cette version. Rien n'est téléchargé ni installé automatiquement. L'historique complet est dans [CHANGELOG.md](CHANGELOG.md).
+L'appli vérifie une fois par jour si une version plus récente existe sur GitHub et propose de l'installer puis de relancer, de rappeler plus tard ou d'ignorer cette version. Rien n'est téléchargé ni installé sans votre clic. L'historique complet est dans [CHANGELOG.md](CHANGELOG.md).
 
 ### Captures d'écran
 
-![Vérification de l'éligibilité de tout un dossier Data](docs/screenshots/02_check.png)
-*Vérification de l'éligibilité de tout un dossier Data*
+![Ce qui va changer avant de compacter un plugin](docs/screenshots/02_check_fr.png)
+*Ce qui va changer avant de compacter un plugin (plugins d'exemple)*
 
 ### Configuration requise
 

@@ -1273,5 +1273,10 @@
   "Range of its own FormIDs: {range}.",
   "Intervallo dei suoi FormID propri: {range}.",
   "Rango de sus FormID propios: {range}."
+ ],
+ "Annulez d'abord les opérations plus récentes qui ont modifié les mêmes fichiers : {names}.": [
+  "First undo the newer operations that changed the same files: {names}.",
+  "Annulla prima le operazioni più recenti che hanno modificato gli stessi file: {names}.",
+  "Deshaga primero las operaciones más recientes que modificaron los mismos archivos: {names}."
  ]
 }

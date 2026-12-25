@@ -256,4 +256,5 @@ let translations: [String: [String]] = [
     "Une copie .bak est posée à côté de chaque fichier modifié, et l'Historique garde la sienne.": ["A .bak copy sits next to each changed file, and History keeps its own.", "Una copia .bak si trova accanto a ogni file modificato, e la Cronologia conserva la sua.", "Hay una copia .bak junto a cada archivo modificado, y el Historial guarda la suya."],
     "L'Historique garde une copie de chaque fichier modifié.": ["History keeps a copy of each changed file.", "La Cronologia conserva una copia di ogni file modificato.", "El Historial guarda una copia de cada archivo modificado."],
     "Plage de ses FormID propres : {range}.": ["Range of its own FormIDs: {range}.", "Intervallo dei suoi FormID propri: {range}.", "Rango de sus FormID propios: {range}."],
+    "Annulez d'abord les opérations plus récentes qui ont modifié les mêmes fichiers : {names}.": ["First undo the newer operations that changed the same files: {names}.", "Annulla prima le operazioni più recenti che hanno modificato gli stessi file: {names}.", "Deshaga primero las operaciones más recientes que modificaron los mismos archivos: {names}."],
 ]

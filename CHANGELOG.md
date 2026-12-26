@@ -2,7 +2,7 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
-## Non publié
+## 2.1.3
 
 **English**
 
